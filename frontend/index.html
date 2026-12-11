@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoCart – Product Carbon Footprint Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🌿</span>
+        <div>
+          <h1>EcoCart</h1>
+          <p class="subtitle">Product Carbon Footprint Analyzer (Prototype)</p>
+        </div>
+      </div>
+      <span class="badge">Demo Dataset &amp; Estimator</span>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Main Dashboard: Only Two Main Options -->
+    <section class="analyzer-panel card">
+      <div class="tabs" role="tablist" aria-label="Analyzer Mode">
+        <button
+          id="tab-url"
+          class="tab-btn active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-url"
+          type="button"
+        >
+          1. Product URL Analyzer
+        </button>
+        <button
+          id="tab-manual"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-manual"
+          type="button"
+        >
+          2. Manual Product Analyzer
+        </button>
+      </div>
+
+      <!-- Option 1: Product URL Analyzer -->
+      <div id="panel-url" class="tab-panel active" role="tabpanel" aria-labelledby="tab-url">
+        <h2>Analyze by Sample Product URL</h2>
+        <p class="panel-desc">
+          Paste a sample product URL from our local dataset to retrieve its estimated carbon footprint.
+          External e-commerce sites are not scraped.
+        </p>
+
+        <form id="url-form" class="form-stack" novalidate>
+          <div class="form-group">
+            <label for="product-url">Product URL</label>
+            <input
+              type="url"
+              id="product-url"
+              name="product_url"
+              placeholder="https://ecocart.demo/product/P001"
+              required
+            />
+          </div>
+
+          <div class="sample-urls" id="sample-urls-container">
+            <span class="sample-label">Try a sample URL:</span>
+            <div class="sample-chips" id="sample-chips"></div>
+          </div>
+
+          <button type="submit" class="btn-primary">Analyze Product</button>
+        </form>
+
+        <!-- External URL Fallback -->
+        <div id="url-fallback-box" class="fallback-box" hidden>
+          <p id="url-fallback-message" class="alert-info">
+            We couldn't automatically retrieve this product's information. Please enter the product details below to continue carbon footprint analysis.
+          </p>
+
+          <form id="url-fallback-form" class="form-grid" novalidate>
+            <div class="form-group form-span-2">
+              <label for="fallback-url">Product URL</label>
+              <input type="url" id="fallback-url" readonly />
+            </div>
+
+            <div class="form-group">
+              <label for="fallback-name">Product Name</label>
+              <input type="text" id="fallback-name" placeholder="e.g. Stainless Steel Water Bottle" required />
+            </div>
+
+            <div class="form-group">
+              <label for="fallback-category">Category</label>
+              <input type="text" id="fallback-category" placeholder="e.g. Home & Kitchen" required />
+            </div>
+
+            <div class="form-group">
+              <label for="fallback-material">Material</label>
+              <select id="fallback-material" required>
+                <option value="">Select material...</option>
+                <option value="Organic Cotton">Organic Cotton (3.8 kg CO2e/kg)</option>
+                <option value="Recycled Polyester">Recycled Polyester (2.1 kg CO2e/kg)</option>
+                <option value="Cotton">Cotton (5.5 kg CO2e/kg)</option>
+                <option value="Bamboo">Bamboo (1.8 kg CO2e/kg)</option>
+                <option value="Stainless Steel">Stainless Steel (6.2 kg CO2e/kg)</option>
+                <option value="Aluminum">Aluminum (11.5 kg CO2e/kg)</option>
+                <option value="Glass">Glass (1.4 kg CO2e/kg)</option>
+                <option value="Recycled Paper">Recycled Paper (0.9 kg CO2e/kg)</option>
+                <option value="Wood">Wood (1.1 kg CO2e/kg)</option>
+                <option value="Plastic (HDPE/ABS)">Plastic (HDPE/ABS) (3.4 kg CO2e/kg)</option>
+                <option value="Electronics (Mixed)">Electronics (Mixed) (28.0 kg CO2e/kg)</option>
+                <option value="Ceramic">Ceramic (1.6 kg CO2e/kg)</option>
+                <option value="Leather">Leather (17.0 kg CO2e/kg)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="fallback-weight">Product Weight</label>
+              <div class="input-with-unit">
+                <input type="number" id="fallback-weight" step="0.01" min="0.01" placeholder="e.g. 0.45" required />
+                <select id="fallback-weight-unit" aria-label="Weight unit">
+                  <option value="kg" selected>kg</option>
+                  <option value="g">grams</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="fallback-mfg-loc">Manufacturing Location</label>
+              <input type="text" id="fallback-mfg-loc" placeholder="e.g. Pune" required />
+            </div>
+
+            <div class="form-group">
+              <label for="fallback-del-loc">Delivery Location</label>
+              <input type="text" id="fallback-del-loc" placeholder="e.g. Mumbai" required />
+            </div>
+
+            <div class="form-group">
+              <label for="fallback-distance">Transportation Distance (km)</label>
+              <input type="number" id="fallback-distance" step="1" min="0" placeholder="e.g. 150" required />
+            </div>
+
+            <div class="form-group">
+              <label for="fallback-mode">Transportation Mode</label>
+              <select id="fallback-mode" required>
+                <option value="">Select mode...</option>
+                <option value="Ship / Sea">Ship / Sea (0.016 kg CO2e/tonne-km)</option>
+                <option value="Rail">Rail (0.028 kg CO2e/tonne-km)</option>
+                <option value="Road / Truck">Road / Truck (0.105 kg CO2e/tonne-km)</option>
+                <option value="Air">Air (0.602 kg CO2e/tonne-km)</option>
+              </select>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Analyze Product</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Option 2: Manual Product Analyzer -->
+      <div id="panel-manual" class="tab-panel" role="tabpanel" aria-labelledby="tab-manual" hidden>
+        <h2>Manual Product Analyzer</h2>
+        <p class="panel-desc">
+          Enter product and shipping details below to calculate an estimated carbon footprint using
+          documented demo emission factors.
+        </p>
+
+        <form id="manual-form" class="form-grid" novalidate>
+          <div class="form-group">
+            <label for="manual-name">Product Name</label>
+            <input type="text" id="manual-name" placeholder="e.g. Organic Cotton Tote Bag" required />
+          </div>
+
+          <div class="form-group">
+            <label for="manual-category">Category</label>
+            <input type="text" id="manual-category" placeholder="e.g. Accessories" required />
+          </div>
+
+          <div class="form-group">
+            <label for="manual-material">Material</label>
+            <select id="manual-material" required>
+              <option value="">Select material...</option>
+              <option value="Organic Cotton">Organic Cotton (3.8 kg CO2e/kg)</option>
+              <option value="Recycled Polyester">Recycled Polyester (2.1 kg CO2e/kg)</option>
+              <option value="Cotton">Cotton (5.5 kg CO2e/kg)</option>
+              <option value="Bamboo">Bamboo (1.8 kg CO2e/kg)</option>
+              <option value="Stainless Steel">Stainless Steel (6.2 kg CO2e/kg)</option>
+              <option value="Aluminum">Aluminum (11.5 kg CO2e/kg)</option>
+              <option value="Glass">Glass (1.4 kg CO2e/kg)</option>
+              <option value="Recycled Paper">Recycled Paper (0.9 kg CO2e/kg)</option>
+              <option value="Wood">Wood (1.1 kg CO2e/kg)</option>
+              <option value="Plastic (HDPE/ABS)">Plastic (HDPE/ABS) (3.4 kg CO2e/kg)</option>
+              <option value="Electronics (Mixed)">Electronics (Mixed) (28.0 kg CO2e/kg)</option>
+              <option value="Ceramic">Ceramic (1.6 kg CO2e/kg)</option>
+              <option value="Leather">Leather (17.0 kg CO2e/kg)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="manual-weight">Product Weight</label>
+            <div class="input-with-unit">
+              <input type="number" id="manual-weight" step="0.01" min="0.01" placeholder="e.g. 0.45" required />
+              <select id="manual-weight-unit" aria-label="Weight unit">
+                <option value="kg" selected>kg</option>
+                <option value="g">grams</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="manual-mfg-loc">Manufacturing Location</label>
+            <input type="text" id="manual-mfg-loc" placeholder="e.g. Tiruppur" required />
+          </div>
+
+          <div class="form-group">
+            <label for="manual-del-loc">Delivery Location</label>
+            <input type="text" id="manual-del-loc" placeholder="e.g. Bengaluru" required />
+          </div>
+
+          <div class="form-group">
+            <label for="manual-distance">Transportation Distance (km)</label>
+            <input type="number" id="manual-distance" step="1" min="0" placeholder="e.g. 320" required />
+          </div>
+
+          <div class="form-group">
+            <label for="manual-mode">Transportation Mode</label>
+            <select id="manual-mode" required>
+              <option value="">Select mode...</option>
+              <option value="Ship / Sea">Ship / Sea (0.016 kg CO2e/tonne-km)</option>
+              <option value="Rail">Rail (0.028 kg CO2e/tonne-km)</option>
+              <option value="Road / Truck">Road / Truck (0.105 kg CO2e/tonne-km)</option>
+              <option value="Air">Air (0.602 kg CO2e/tonne-km)</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Analyze Product</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Error / Status Banner -->
+      <div id="error-banner" class="alert-error" role="alert" hidden></div>
+    </section>
+
+    <!-- Product Analysis Result -->
+    <section id="result-section" class="result-panel card" hidden>
+      <div class="result-header">
+        <div>
+          <span id="result-source" class="source-pill"></span>
+          <h2 id="result-name">Product Name</h2>
+          <p id="result-category" class="result-category">Category</p>
+        </div>
+        <div class="total-box">
+          <span class="total-label">Total Estimated Footprint</span>
+          <span id="result-total" class="total-value">0.000 kg CO2e</span>
+        </div>
+      </div>
+
+      <!-- Metric Cards -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-title">Manufacturing Emissions</span>
+          <strong id="result-mfg-emissions" class="metric-value">0.000 kg CO2e</strong>
+          <span id="result-mfg-factor" class="metric-sub">Factor: --</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-title">Transportation Emissions</span>
+          <strong id="result-trans-emissions" class="metric-value">0.000 kg CO2e</strong>
+          <span id="result-trans-factor" class="metric-sub">Factor: --</span>
+        </div>
+      </div>
+
+      <!-- Simple Breakdown Chart -->
+      <div class="chart-box">
+        <h3>Emissions Breakdown</h3>
+        <div class="stacked-bar" aria-label="Emissions breakdown bar">
+          <div id="bar-mfg" class="bar-segment bar-mfg" style="width: 50%"></div>
+          <div id="bar-trans" class="bar-segment bar-trans" style="width: 50%"></div>
+        </div>
+        <div class="chart-legend">
+          <div class="legend-item">
+            <span class="dot dot-mfg"></span>
+            <span>Manufacturing: <strong id="pct-mfg">0%</strong></span>
+          </div>
+          <div class="legend-item">
+            <span class="dot dot-trans"></span>
+            <span>Transportation: <strong id="pct-trans">0%</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Information -->
+      <div class="info-box">
+        <h3>Product Information</h3>
+        <dl class="info-grid">
+          <div>
+            <dt>Material</dt>
+            <dd id="info-material">--</dd>
+          </div>
+          <div>
+            <dt>Weight</dt>
+            <dd id="info-weight">--</dd>
+          </div>
+          <div>
+            <dt>Manufacturing Location</dt>
+            <dd id="info-mfg-loc">--</dd>
+          </div>
+          <div>
+            <dt>Delivery Location</dt>
+            <dd id="info-del-loc">--</dd>
+          </div>
+          <div>
+            <dt>Transport Distance</dt>
+            <dd id="info-distance">--</dd>
+          </div>
+          <div>
+            <dt>Transport Mode</dt>
+            <dd id="info-mode">--</dd>
+          </div>
+        </dl>
+      </div>
+
+      <p id="result-disclaimer" class="disclaimer"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

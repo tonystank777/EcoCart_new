@@ -1,0 +1,51 @@
+product_id,product_name,category,product_url,material,weight_kg,manufacturing_location,delivery_location,transport_distance_km,transport_mode,manufacturing_emission_factor,manufacturing_emissions_kg,transport_emissions_kg
+P001,EcoBreeze Organic Cotton T-Shirt,Apparel,https://ecocart.demo/product/P001,Organic Cotton,0.22,Tiruppur,Bengaluru,320,Road / Truck,3.8,0.836,0.007
+P002,GreenSip Stainless Steel Bottle,Home & Kitchen,https://ecocart.demo/product/P002,Stainless Steel,0.45,Pune,Mumbai,150,Road / Truck,6.2,2.79,0.007
+P003,BambooCraft Toothbrush Pack (4x),Personal Care,https://ecocart.demo/product/P003,Bamboo,0.08,Guwahati,New Delhi,1850,Rail,1.8,0.144,0.004
+P004,ReThread Recycled Polyester Backpack,Accessories,https://ecocart.demo/product/P004,Recycled Polyester,0.65,Surat,Hyderabad,920,Road / Truck,2.1,1.365,0.063
+P005,SolarLite Portable Desk Lamp,Electronics,https://ecocart.demo/product/P005,Electronics (Mixed),0.85,Shenzhen,Chennai,4100,Ship / Sea,28.0,23.8,0.056
+P006,ClearView Borosilicate Glass Jar,Home & Kitchen,https://ecocart.demo/product/P006,Glass,0.52,Firozabad,Jaipur,240,Road / Truck,1.4,0.728,0.013
+P007,TerraNote Recycled Paper Notebook,Stationery,https://ecocart.demo/product/P007,Recycled Paper,0.35,Sivakasi,Kochi,360,Road / Truck,0.9,0.315,0.013
+P008,AeroStride Running Shoes,Footwear,https://ecocart.demo/product/P008,Recycled Polyester,0.78,Vietnam,Mumbai,3400,Ship / Sea,2.1,1.638,0.042
+P009,OakDesk Monitor Stand,Furniture,https://ecocart.demo/product/P009,Wood,2.4,Jodhpur,Ahmedabad,450,Road / Truck,1.1,2.64,0.113
+P010,PureCast Ceramic Coffee Mug,Home & Kitchen,https://ecocart.demo/product/P010,Ceramic,0.38,Khurja,Noida,95,Road / Truck,1.6,0.608,0.004
+P011,SwiftCharge Wireless Earbuds,Electronics,https://ecocart.demo/product/P011,Electronics (Mixed),0.12,Taipei,Bengaluru,4400,Air,28.0,3.36,0.318
+P012,ClassicWeave Cotton Bedsheet,Home & Living,https://ecocart.demo/product/P012,Cotton,1.15,Coimbatore,Chennai,500,Rail,5.5,6.325,0.016
+P013,AluFrame Laptop Stand,Office Supplies,https://ecocart.demo/product/P013,Aluminum,0.58,Bengaluru,Pune,840,Road / Truck,11.5,6.67,0.051
+P014,UrbanCarry Leather Wallet,Accessories,https://ecocart.demo/product/P014,Leather,0.14,Kanpur,Kolkata,1000,Rail,17.0,2.38,0.004
+P015,HydroFlex HDPE Water Canister,Outdoor,https://ecocart.demo/product/P015,Plastic (HDPE/ABS),0.9,Vadodara,Indore,350,Road / Truck,3.4,3.06,0.033
+P016,BambooWeave Laundry Basket,Home & Living,https://ecocart.demo/product/P016,Bamboo,1.3,Agartala,Kolkata,1550,Rail,1.8,2.34,0.056
+P017,SoundCore Bluetooth Speaker,Electronics,https://ecocart.demo/product/P017,Electronics (Mixed),0.62,Shenzhen,Mumbai,4800,Ship / Sea,28.0,17.36,0.048
+P018,EcoPress Recycled Sketchbook,Stationery,https://ecocart.demo/product/P018,Recycled Paper,0.42,Pune,Nagpur,710,Road / Truck,0.9,0.378,0.031
+P019,SteelChef Insulated Lunchbox,Home & Kitchen,https://ecocart.demo/product/P019,Stainless Steel,0.75,Rajkot,Surat,440,Road / Truck,6.2,4.65,0.035
+P020,TimberCraft Cutting Board,Home & Kitchen,https://ecocart.demo/product/P020,Wood,1.1,Saharanpur,Chandigarh,130,Road / Truck,1.1,1.21,0.015
+P021,LoomSoft Organic Cotton Towel,Home & Living,https://ecocart.demo/product/P021,Organic Cotton,0.55,Karur,Hyderabad,780,Road / Truck,3.8,2.09,0.045
+P022,SmartSense Fitness Tracker,Electronics,https://ecocart.demo/product/P022,Electronics (Mixed),0.09,Seoul,New Delhi,4700,Air,28.0,2.52,0.255
+P023,EcoWeave Linen Kurta,Clothing,https://ecocart.demo/product/P023,Organic Cotton,0.34,Jaipur,New Delhi,280,Road / Truck,3.8,1.292,0.01
+P024,PureKnit Recycled Fleece Jacket,Clothing,https://ecocart.demo/product/P024,Recycled Polyester,0.68,Tiruppur,Mumbai,1200,Rail,2.1,1.428,0.023
+P025,ComfyStep Cotton Chino Trousers,Clothing,https://ecocart.demo/product/P025,Cotton,0.48,Bengaluru,Hyderabad,570,Road / Truck,5.5,2.64,0.029
+P026,VoltEdge USB-C Power Bank 10000mAh,Electronics,https://ecocart.demo/product/P026,Electronics (Mixed),0.24,Shenzhen,Chennai,4100,Ship / Sea,28.0,6.72,0.016
+P027,ClearSound Over-Ear Headphones,Electronics,https://ecocart.demo/product/P027,Electronics (Mixed),0.31,Taipei,Mumbai,4600,Air,28.0,8.68,0.858
+P028,SmartGlow Wi-Fi LED Bulb (2-Pack),Electronics,https://ecocart.demo/product/P028,Electronics (Mixed),0.18,Noida,Pune,1420,Rail,28.0,5.04,0.007
+P029,AeroDry Compact Hair Dryer,Home Appliances,https://ecocart.demo/product/P029,Plastic (HDPE/ABS),0.54,Bhiwadi,Jaipur,210,Road / Truck,3.4,1.836,0.012
+P030,BrewMaster Electric Kettle 1.5L,Home Appliances,https://ecocart.demo/product/P030,Stainless Steel,1.15,Pune,Bengaluru,840,Road / Truck,6.2,7.13,0.101
+P031,PureMist Ultrasonic Humidifier,Home Appliances,https://ecocart.demo/product/P031,Plastic (HDPE/ABS),0.95,Chennai,Kochi,690,Road / Truck,3.4,3.23,0.069
+P032,NordicOak Coffee Table,Furniture,https://ecocart.demo/product/P032,Wood,12.5,Jodhpur,New Delhi,590,Rail,1.1,13.75,0.206
+P033,BambooFold Laptop Bed Tray,Furniture,https://ecocart.demo/product/P033,Bamboo,1.85,Guwahati,Kolkata,1030,Rail,1.8,3.33,0.053
+P034,ErgoRest Wooden Bookshelf,Furniture,https://ecocart.demo/product/P034,Wood,18.0,Saharanpur,Lucknow,520,Road / Truck,1.1,19.8,0.983
+P035,HerbalMint Bamboo Hairbrush,Personal Care,https://ecocart.demo/product/P035,Bamboo,0.11,Agartala,Hyderabad,2100,Rail,1.8,0.198,0.006
+P036,PureGlass Refillable Soap Dispenser,Personal Care,https://ecocart.demo/product/P036,Glass,0.32,Firozabad,Mumbai,1320,Rail,1.4,0.448,0.012
+P037,SilkTouch Organic Cotton Face Towels (3x),Personal Care,https://ecocart.demo/product/P037,Organic Cotton,0.28,Karur,Chennai,380,Road / Truck,3.8,1.064,0.011
+P038,TerraBean Organic Coffee Beans 500g,Groceries,https://ecocart.demo/product/P038,Recycled Paper,0.55,Coorg,Bengaluru,260,Road / Truck,0.9,0.495,0.015
+P039,PureJar Raw Forest Honey 500g,Groceries,https://ecocart.demo/product/P039,Glass,0.72,Dehradun,New Delhi,250,Road / Truck,1.4,1.008,0.019
+P040,GreenLeaf Loose Assam Tea 250g,Groceries,https://ecocart.demo/product/P040,Recycled Paper,0.29,Dibrugarh,Kolkata,1450,Rail,0.9,0.261,0.012
+P041,UrbanLoop Aluminum Keychain Carabiner,Accessories,https://ecocart.demo/product/P041,Aluminum,0.05,Rajkot,Ahmedabad,220,Road / Truck,11.5,0.575,0.001
+P042,ClassicHide Leather Belt,Accessories,https://ecocart.demo/product/P042,Leather,0.22,Kanpur,Mumbai,1350,Rail,17.0,3.74,0.008
+P043,EcoShade Bamboo Sunglasses,Accessories,https://ecocart.demo/product/P043,Bamboo,0.04,Pune,Goa,450,Road / Truck,1.8,0.072,0.002
+P044,DenimCraft Classic Jeans,Clothing,https://ecocart.demo/product/P044,Cotton,0.65,Ahmedabad,Surat,265,Road / Truck,5.5,3.575,0.018
+P045,PixelView 24-inch LED Monitor,Electronics,https://ecocart.demo/product/P045,Electronics (Mixed),3.4,Shenzhen,Mumbai,4800,Ship / Sea,28.0,95.2,0.261
+P046,ChefBlend Hand Mixer 300W,Home Appliances,https://ecocart.demo/product/P046,Plastic (HDPE/ABS),1.25,Coimbatore,Bengaluru,360,Road / Truck,3.4,4.25,0.047
+P047,AluLite Folding Camp Chair,Furniture,https://ecocart.demo/product/P047,Aluminum,2.6,Vadodara,Pune,550,Road / Truck,11.5,29.9,0.15
+P048,ClayCraft Ceramic Soap Dish,Personal Care,https://ecocart.demo/product/P048,Ceramic,0.24,Khurja,New Delhi,95,Road / Truck,1.6,0.384,0.002
+P049,NutriPack Roasted Almonds 400g,Groceries,https://ecocart.demo/product/P049,Plastic (HDPE/ABS),0.44,Indore,Bhopal,195,Road / Truck,3.4,1.496,0.009
+P050,TrailPack Recycled Laptop Sleeve,Accessories,https://ecocart.demo/product/P050,Recycled Polyester,0.26,Surat,Chennai,1580,Rail,2.1,0.546,0.012
