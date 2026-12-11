@@ -130,6 +130,9 @@ Displays the analysis source pill, product name and category, total footprint ca
 
 ---
 
+### 11.6 AI-Powered Company Eco-Claim Verification (`backend/claim_verifier.py`)
+Accepts a product URL and/or pasted product description/advertisement via `POST /api/claims/verify`. Extracts environmental claims (such as `100% Organic Cotton`, `100% Biodegradable`, `Carbon Neutral`, `Eco-Friendly Manufacturing`, `Sustainable Product`, and `Recycled Material`) and classifies each into **Supported**, **Contradicted**, or **Insufficient Evidence** using evidence-grounded rules against `products.csv` and verified public standard references (GOTS, ISO 14021, FTC Green Guides). When external source access is unavailable or no direct evidence exists, it highlights missing evidence and returns **Insufficient Evidence** without inventing certifications or URLs.
+
 ## 12. Dataset Description (50 Demo Products)
 The local dataset `backend/dataset/products.csv` contains **50 demo products** (`P001`–`P050`) across categories including Apparel, Clothing, Electronics, Home & Kitchen, Home & Living, Home Appliances, Furniture, Personal Care, Stationery, Footwear, Office Supplies, Outdoor, Groceries, and Accessories.
 

@@ -1,3 +1,101 @@
+const modClaimsBtn = document.getElementById("mod-claims-btn");
+const modCarbonBtn = document.getElementById("mod-carbon-btn");
+const moduleClaims = document.getElementById("module-claims");
+const moduleCarbon = document.getElementById("module-carbon");
+
+const claimsForm = document.getElementById("claims-form");
+const claimsError = document.getElementById("claims-error");
+const claimsResults = document.getElementById("claims-results");
+const claimsLimitation = document.getElementById("claims-limitation");
+const claimsList = document.getElementById("claims-list");
+
+function switchModule(mod) {
+  const isClaims = mod === "claims";
+  modClaimsBtn.classList.toggle("active", isClaims);
+  modCarbonBtn.classList.toggle("active", !isClaims);
+  moduleClaims.hidden = !isClaims;
+  moduleCarbon.hidden = isClaims;
+}
+
+modClaimsBtn.addEventListener("click", () => switchModule("claims"));
+modCarbonBtn.addEventListener("click", () => switchModule("carbon"));
+
+claimsForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const urlVal = document.getElementById("claims-url").value.trim();
+  const descVal = document.getElementById("claims-description").value.trim();
+
+  if (!urlVal && !descVal) {
+    claimsError.textContent = "Please enter a product URL or paste a product description/advertisement.";
+    claimsError.hidden = false;
+    claimsResults.hidden = true;
+    return;
+  }
+
+  if (urlVal) {
+    const urlErr = validateProductUrl(urlVal);
+    if (urlErr) {
+      claimsError.textContent = urlErr;
+      claimsError.hidden = false;
+      claimsResults.hidden = true;
+      return;
+    }
+  }
+
+  claimsError.hidden = true;
+  try {
+    const response = await fetch("/api/claims/verify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url: urlVal, description: descVal }),
+    });
+    const data = await response.json();
+    if (!response.ok) {
+      claimsError.textContent = data.error || "Unable to verify eco-claims.";
+      claimsError.hidden = false;
+      claimsResults.hidden = true;
+      return;
+    }
+
+    claimsLimitation.textContent = data.limitation_notice;
+    claimsList.innerHTML = "";
+
+    if (!data.claims || data.claims.length === 0) {
+      claimsList.innerHTML =
+        '<p class="panel-desc">No specific environmental claims (e.g., 100% Organic Cotton, Carbon Neutral, Biodegradable) were detected in the provided text.</p>';
+    } else {
+      data.claims.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "claim-card";
+        const statusClass =
+          item.status === "Supported"
+            ? "status-supported"
+            : item.status === "Contradicted"
+            ? "status-contradicted"
+            : "status-insufficient";
+
+        card.innerHTML = `
+          <div class="claim-card-header">
+            <strong>${item.claim}</strong>
+            <span class="claim-status ${statusClass}">${item.status}</span>
+          </div>
+          <p class="claim-meta"><strong>Reasoning:</strong> ${item.reasoning}</p>
+          <p class="claim-meta"><strong>Evidence:</strong> ${item.evidence_title} (${item.publisher})</p>
+          <p class="claim-meta"><strong>Summary:</strong> ${item.evidence_summary}</p>
+          ${item.source_url ? `<p class="claim-meta"><strong>Source:</strong> <a href="${item.source_url}" target="_blank" rel="noopener noreferrer">${item.source_url}</a></p>` : ""}
+          ${item.missing_evidence ? `<p class="claim-missing"><strong>Missing Evidence:</strong> ${item.missing_evidence}</p>` : ""}
+        `;
+        claimsList.appendChild(card);
+      });
+    }
+    claimsResults.hidden = false;
+  } catch {
+    claimsError.textContent = "Network error: Unable to reach the EcoCart backend server.";
+    claimsError.hidden = false;
+    claimsResults.hidden = true;
+  }
+});
+
 const tabUrlBtn = document.getElementById("tab-url");
 const tabManualBtn = document.getElementById("tab-manual");
 const panelUrl = document.getElementById("panel-url");

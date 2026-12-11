@@ -5,7 +5,8 @@ flowchart TD
     User(["User"])
     UI["EcoCart Web Interface<br/>(HTML, CSS, JavaScript)"]
 
-    URLAnalyzer["Product URL Analyzer<br/>(Client-side URL check &amp; form)"]
+    ClaimsUI["Module 1: Eco-Claim Verification<br/>(URL &amp; Description Input)"]
+    URLAnalyzer["Module 2: Product URL Analyzer<br/>(Client-side URL check &amp; form)"]
     ManualAnalyzer["Manual Product Analyzer<br/>(kg / grams unit conversion)"]
     FallbackForm["Manual Fallback Form<br/>(Retains submitted URL)"]
 
@@ -22,8 +23,11 @@ flowchart TD
     Results["Results Dashboard<br/>(Metric cards, stacked breakdown chart &amp; product info)"]
 
     User --> UI
+    UI --> ClaimsUI
     UI --> URLAnalyzer
     UI --> ManualAnalyzer
+
+    ClaimsUI -- "POST /api/claims/verify" --> Flask
 
     URLAnalyzer -- "POST /api/analyze/url" --> Flask
     Flask --> URLVal

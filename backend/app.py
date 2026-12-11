@@ -5,6 +5,8 @@ from urllib.parse import urlparse
 from flask import Flask, jsonify, request, send_from_directory
 import pandas as pd
 
+from claim_verifier import verify_claims
+
 BASE_DIR = Path(__file__).resolve().parent
 FRONTEND_DIR = BASE_DIR.parent / "frontend"
 DATASET_PATH = BASE_DIR / "dataset" / "products.csv"
@@ -229,6 +231,41 @@ def analyze_manual():
             "disclaimer": PROTOTYPE_DISCLAIMER,
         }
     )
+
+
+@app.route("/api/claims/verify", methods=["POST"])
+def verify_eco_claims():
+    """Extract and verify environmental claims from a URL and/or description."""
+    data = request.get_json(silent=True) or {}
+    raw_url = str(data.get("url", "")).strip()
+    description = str(data.get("description", "")).strip()
+
+    if not raw_url and not description:
+        return jsonify({"error": "Please provide a product URL or a product description/advertisement."}), 400
+
+    matched_product = None
+    if raw_url:
+        is_valid, error_msg = validate_http_url(raw_url)
+        if not is_valid:
+            return jsonify({"error": error_msg}), 400
+        try:
+            df = load_dataset()
+            normalized_input = raw_url.rstrip("/").lower()
+            matches = df[df["normalized_url"] == normalized_input]
+            if not matches.empty:
+                row = matches.iloc[0]
+                matched_product = {
+                    "product_id": str(row["product_id"]),
+                    "product_name": str(row["product_name"]),
+                    "category": str(row["category"]),
+                    "product_url": str(row["product_url"]),
+                    "material": str(row["material"]),
+                }
+        except Exception as exc:
+            return jsonify({"error": f"Unable to read local dataset: {exc}"}), 500
+
+    result = verify_claims(text=description, product_url=raw_url, matched_product=matched_product)
+    return jsonify(result)
 
 
 if __name__ == "__main__":
