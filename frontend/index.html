@@ -1,385 +1,417 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EcoCart – Product Carbon Footprint Analyzer</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#073f32">
+  <title>EcoCart | Sustainable Shopping</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand">
-        <span class="brand-icon" aria-hidden="true">🌿</span>
-        <div>
-          <h1>EcoCart</h1>
-          <p class="subtitle">AI-Powered Company Eco-Claim Verification &amp; Product Carbon Footprint Analyzer</p>
+
+  <main id="auth-screen" class="auth-screen">
+    <section class="auth-visual">
+      <div class="visual-overlay"></div>
+
+      <div class="visual-top">
+        <a class="brand" href="#">
+          <span class="brand-icon">E</span>
+          <span>EcoCart<span class="brand-dot">.</span></span>
+        </a>
+        <span class="visual-tag">SHOP CONSCIOUSLY</span>
+      </div>
+
+      <div class="visual-content">
+        <div class="visual-label">
+          <span class="pulse-dot"></span>
+          A GREENER WAY TO SHOP
+        </div>
+
+        <h1>Small choices.<br><span>Big impact.</span></h1>
+
+        <p>
+          Discover the environmental impact of your purchases
+          and make every shopping decision count.
+        </p>
+
+        <div class="visual-stats">
+          <div>
+            <strong>01</strong>
+            <span>Know your impact</span>
+          </div>
+          <div>
+            <strong>02</strong>
+            <span>Choose better</span>
+          </div>
+          <div>
+            <strong>03</strong>
+            <span>Live greener</span>
+          </div>
         </div>
       </div>
-      <span class="badge">Demo Dataset &amp; Estimator</span>
-    </div>
-  </header>
 
-  <main class="container main-layout">
-    <!-- Module Navigation -->
-    <nav class="module-nav" aria-label="Primary Modules">
-      <button id="mod-claims-btn" class="module-btn active" type="button">
-        Module 1: AI-Powered Company Eco-Claim Verification
-      </button>
-      <button id="mod-carbon-btn" class="module-btn" type="button">
-        Module 2: Product Carbon Footprint Analyzer
-      </button>
-    </nav>
-
-    <!-- Module 1: AI-Powered Company Eco-Claim Verification -->
-    <section id="module-claims" class="card">
-      <h2>AI-Powered Company Eco-Claim Verification</h2>
-      <p class="panel-desc">
-        Paste a product URL and/or product description/advertisement to extract environmental claims
-        and classify them as <strong>Supported</strong>, <strong>Contradicted</strong>, or
-        <strong>Insufficient Evidence</strong> based on available evidence.
-      </p>
-
-      <form id="claims-form" class="form-stack" novalidate>
-        <div class="form-group">
-          <label for="claims-url">Product URL (Optional)</label>
-          <input
-            type="url"
-            id="claims-url"
-            placeholder="https://ecocart.demo/product/P001 or any e-commerce URL"
-          />
-        </div>
-
-        <div class="form-group">
-          <label for="claims-description">Product Description / Advertisement Text</label>
-          <textarea
-            id="claims-description"
-            rows="4"
-            placeholder="e.g. Made with 100% Organic Cotton, Carbon Neutral shipping, and Eco-Friendly Manufacturing."
-          ></textarea>
-        </div>
-
-        <button type="submit" class="btn-primary">Verify Eco-Claims</button>
-      </form>
-
-      <div id="claims-error" class="alert-error" role="alert" hidden></div>
-
-      <div id="claims-results" class="claims-results" hidden>
-        <p id="claims-limitation" class="alert-info"></p>
-        <div id="claims-list" class="claims-list"></div>
+      <div class="visual-footer">
+        <span>♧ A better planet starts with you.</span>
+        <span>© 2026 EcoCart</span>
       </div>
     </section>
 
-    <!-- Module 2: Product Carbon Footprint Analyzer -->
-    <div id="module-carbon" hidden>
-    <!-- Main Dashboard: Only Two Main Options -->
-    <section class="analyzer-panel card">
-      <div class="tabs" role="tablist" aria-label="Analyzer Mode">
-        <button
-          id="tab-url"
-          class="tab-btn active"
-          role="tab"
-          aria-selected="true"
-          aria-controls="panel-url"
-          type="button"
-        >
-          1. Product URL Analyzer
-        </button>
-        <button
-          id="tab-manual"
-          class="tab-btn"
-          role="tab"
-          aria-selected="false"
-          aria-controls="panel-manual"
-          type="button"
-        >
-          2. Manual Product Analyzer
-        </button>
+    <section class="auth-panel">
+      <div class="auth-mobile-brand">
+        <span class="brand-icon">E</span>
+        <span>EcoCart<span class="brand-dot">.</span></span>
       </div>
 
-      <!-- Option 1: Product URL Analyzer -->
-      <div id="panel-url" class="tab-panel active" role="tabpanel" aria-labelledby="tab-url">
-        <h2>Analyze by Sample Product URL</h2>
-        <p class="panel-desc">
-          Paste a sample product URL from our local dataset to retrieve its estimated carbon footprint.
-          External e-commerce sites are not scraped.
-        </p>
+      <div class="auth-card">
+        <div class="auth-heading">
+          <span class="auth-eyebrow">WELCOME TO ECOCART</span>
+          <h2 id="auth-title">Welcome back<span>.</span></h2>
+          <p id="auth-subtitle">Sign in to continue your sustainable journey.</p>
+        </div>
 
-        <form id="url-form" class="form-stack" novalidate>
-          <div class="form-group">
-            <label for="product-url">Product URL</label>
-            <input
-              type="url"
-              id="product-url"
-              name="product_url"
-              placeholder="https://ecocart.demo/product/P001"
-              required
-            />
+        <div class="auth-tabs">
+          <button type="button" id="login-tab" class="auth-tab active">Sign in</button>
+          <button type="button" id="register-tab" class="auth-tab">Create account</button>
+        </div>
+
+        <div id="auth-message" class="auth-message" role="alert" aria-live="polite"></div>
+
+        <form id="login-form" class="auth-form">
+          <div class="field-group">
+            <label for="login-email">Email address</label>
+            <input id="login-email" type="email" placeholder="you@example.com" autocomplete="email" required>
           </div>
 
-          <div class="sample-urls" id="sample-urls-container">
-            <span class="sample-label">Try a sample URL:</span>
-            <div class="sample-chips" id="sample-chips"></div>
+          <div class="field-group">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
           </div>
 
-          <button type="submit" class="btn-primary">Analyze Product</button>
+          <button type="submit" class="auth-submit">
+            Sign in <span>→</span>
+          </button>
+
+          <p class="auth-switch">
+            New to EcoCart?
+            <button type="button" id="show-register">Create an account</button>
+          </p>
         </form>
 
-        <!-- External URL Fallback -->
-        <div id="url-fallback-box" class="fallback-box" hidden>
-          <p id="url-fallback-message" class="alert-info">
-            We couldn't automatically retrieve this product's information. Please enter the product details below to continue carbon footprint analysis.
+        <form id="register-form" class="auth-form" hidden>
+          <div class="field-group">
+            <label for="register-name">Full name</label>
+            <input id="register-name" type="text" placeholder="Your name" autocomplete="name" required>
+          </div>
+
+          <div class="field-group">
+            <label for="register-email">Email address</label>
+            <input id="register-email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+
+          <div class="field-group">
+            <label for="register-password">Password</label>
+            <input id="register-password" type="password" placeholder="Minimum 8 characters" minlength="8" autocomplete="new-password" required>
+          </div>
+
+          <div class="field-group">
+            <label for="register-confirm-password">Confirm password</label>
+            <input id="register-confirm-password" type="password" placeholder="Re-enter your password" minlength="8" autocomplete="new-password" required>
+          </div>
+
+          <button type="submit" class="auth-submit">
+            Create account <span>→</span>
+          </button>
+
+          <p class="auth-switch">
+            Already have an account?
+            <button type="button" id="show-login">Sign in</button>
           </p>
+        </form>
 
-          <form id="url-fallback-form" class="form-grid" novalidate>
-            <div class="form-group form-span-2">
-              <label for="fallback-url">Product URL</label>
-              <input type="url" id="fallback-url" readonly />
-            </div>
+        <div class="auth-security">
+          <span>♧</span>
+          Your journey towards sustainable living starts here.
+        </div>
+      </div>
 
-            <div class="form-group">
-              <label for="fallback-name">Product Name</label>
-              <input type="text" id="fallback-name" placeholder="e.g. Stainless Steel Water Bottle" required />
-            </div>
+      <p class="panel-footer">Making sustainability measurable, one product at a time.</p>
+    </section>
+  </main>
 
-            <div class="form-group">
-              <label for="fallback-category">Category</label>
-              <input type="text" id="fallback-category" placeholder="e.g. Home & Kitchen" required />
-            </div>
+  <header class="topbar" id="app-header" hidden>
+    <a class="brand app-brand" href="#">
+      <span class="brand-icon">E</span>
+      <span>EcoCart<span class="brand-dot">.</span></span>
+    </a>
+    <div id="header-user" class="header-actions">
+      <span id="header-user-name"></span>
+      <button id="logout-btn" class="btn-secondary" type="button">Logout</button>
+    </div>
+  </header>
 
-            <div class="form-group">
-              <label for="fallback-material">Material</label>
-              <select id="fallback-material" required>
-                <option value="">Select material...</option>
-                <option value="Organic Cotton">Organic Cotton (3.8 kg CO2e/kg)</option>
-                <option value="Recycled Polyester">Recycled Polyester (2.1 kg CO2e/kg)</option>
-                <option value="Cotton">Cotton (5.5 kg CO2e/kg)</option>
-                <option value="Bamboo">Bamboo (1.8 kg CO2e/kg)</option>
-                <option value="Stainless Steel">Stainless Steel (6.2 kg CO2e/kg)</option>
-                <option value="Aluminum">Aluminum (11.5 kg CO2e/kg)</option>
-                <option value="Glass">Glass (1.4 kg CO2e/kg)</option>
-                <option value="Recycled Paper">Recycled Paper (0.9 kg CO2e/kg)</option>
-                <option value="Wood">Wood (1.1 kg CO2e/kg)</option>
-                <option value="Plastic (HDPE/ABS)">Plastic (HDPE/ABS) (3.4 kg CO2e/kg)</option>
-                <option value="Electronics (Mixed)">Electronics (Mixed) (28.0 kg CO2e/kg)</option>
-                <option value="Ceramic">Ceramic (1.6 kg CO2e/kg)</option>
-                <option value="Leather">Leather (17.0 kg CO2e/kg)</option>
-              </select>
-            </div>
+  <section id="dashboard-section" hidden>
+    <div class="dashboard-welcome">
+      <span class="auth-eyebrow">YOUR ECO JOURNEY</span>
+      <h1>Welcome, <span id="dashboard-user-name">User</span></h1>
+      <p>Your sustainability journey starts with informed decisions.</p>
+      <span id="dashboard-role" class="role-label"></span>
+    </div>
 
-            <div class="form-group">
-              <label for="fallback-weight">Product Weight</label>
-              <div class="input-with-unit">
-                <input type="number" id="fallback-weight" step="0.01" min="0.01" placeholder="e.g. 0.45" required />
-                <select id="fallback-weight-unit" aria-label="Weight unit">
-                  <option value="kg" selected>kg</option>
-                  <option value="g">grams</option>
-                </select>
-              </div>
-            </div>
+    <div id="user-dashboard" class="dashboard-grid" hidden>
+      <button class="dashboard-tile" id="open-carbon-btn" type="button">
+        <span class="tile-icon">♻</span>
+        <strong>Carbon Analyzer</strong>
+        <span>Calculate product carbon footprint.</span>
+        <span class="tile-link">Explore analyzer →</span>
+      </button>
 
-            <div class="form-group">
-              <label for="fallback-mfg-loc">Manufacturing Location</label>
-              <input type="text" id="fallback-mfg-loc" placeholder="e.g. Pune" required />
-            </div>
+      <button class="dashboard-tile" id="open-claims-btn" type="button">
+        <span class="tile-icon">✓</span>
+        <strong>Eco-Claim Verification</strong>
+        <span>Evaluate environmental product claims.</span>
+        <span class="tile-link">Verify claims →</span>
+      </button>
+    </div>
 
-            <div class="form-group">
-              <label for="fallback-del-loc">Delivery Location</label>
-              <input type="text" id="fallback-del-loc" placeholder="e.g. Mumbai" required />
-            </div>
+    <div id="admin-dashboard" class="dashboard-grid" hidden>
+      <div class="dashboard-tile admin-highlight-tile">
+        <span class="tile-icon">🛡️</span>
+        <strong>Admin Dashboard</strong>
+        <span>Users, Analytics &amp; Monitoring</span>
+        <span class="feature-status status-active-pill">Active &amp; Integrated</span>
+      </div>
+      <div class="dashboard-tile">
+        <span class="tile-icon">✓</span>
+        <strong>Admin Access Check</strong>
+        <span>Verify administrator permissions.</span>
+        <button id="admin-check-btn" type="button" class="tile-link">Check access →</button>
+        <p id="admin-check-result" aria-live="polite"></p>
+      </div>
+      <button class="dashboard-tile" id="admin-carbon-btn" type="button">
+        <span class="tile-icon">♻</span>
+        <strong>Carbon Analyzer</strong>
+        <span>Analyze product emissions.</span>
+        <span class="tile-link">Open analyzer →</span>
+      </button>
+      <button class="dashboard-tile" id="admin-claims-btn" type="button">
+        <span class="tile-icon">✓</span>
+        <strong>Claim Verification</strong>
+        <span>Review environmental claims.</span>
+        <span class="tile-link">Open verification →</span>
+      </button>
+    </div>
+  </section>
 
-            <div class="form-group">
-              <label for="fallback-distance">Transportation Distance (km)</label>
-              <input type="number" id="fallback-distance" step="1" min="0" placeholder="e.g. 150" required />
-            </div>
+  <main id="app-content" hidden>
+    <nav class="module-nav">
+      <button id="mod-claims-btn" type="button">Eco-Claim Verification</button>
+      <button id="mod-carbon-btn" type="button">Carbon Analyzer</button>
+    </nav>
 
-            <div class="form-group">
-              <label for="fallback-mode">Transportation Mode</label>
-              <select id="fallback-mode" required>
-                <option value="">Select mode...</option>
-                <option value="Ship / Sea">Ship / Sea (0.016 kg CO2e/tonne-km)</option>
-                <option value="Rail">Rail (0.028 kg CO2e/tonne-km)</option>
-                <option value="Road / Truck">Road / Truck (0.105 kg CO2e/tonne-km)</option>
-                <option value="Air">Air (0.602 kg CO2e/tonne-km)</option>
-              </select>
-            </div>
+    <section id="module-claims" hidden>
+      <div class="section-heading">
+        <span class="auth-eyebrow">TRUST, BUT VERIFY</span>
+        <h1>Eco-Claim Verification</h1>
+        <p>Evaluate sustainability claims using available evidence.</p>
+      </div>
 
-            <div class="form-actions">
-              <button type="submit" class="btn-primary">Analyze Product</button>
+      <form id="claims-form" class="app-card">
+        <div class="field-group">
+          <label for="claims-url">Product URL (optional)</label>
+          <input id="claims-url" type="url" placeholder="https://example.com/product">
+        </div>
+        <div class="field-group">
+          <label for="claims-description">Environmental claim</label>
+          <textarea id="claims-description" rows="4" placeholder="Enter the product's environmental claim..." required></textarea>
+        </div>
+        <div id="claims-error" class="error-banner" hidden></div>
+        <button type="submit" class="auth-submit">Verify claim →</button>
+      </form>
+
+      <div id="claims-results" class="app-card" hidden>
+        <h2>Verification results</h2>
+        <div id="claims-list"></div>
+      </div>
+
+      <p id="claims-limitation" class="disclaimer" hidden>
+        Results are based on available evidence and do not represent independent certification.
+      </p>
+    </section>
+
+    <section id="module-carbon" hidden>
+      <div class="section-heading">
+        <span class="auth-eyebrow">MEASURE YOUR IMPACT</span>
+        <h1>Product Carbon Analyzer</h1>
+        <p>Understand the carbon footprint behind your purchases.</p>
+      </div>
+
+      <div class="app-card">
+        <div class="tabs">
+          <button id="tab-url" type="button">Product URL</button>
+          <button id="tab-manual" type="button">Manual Entry</button>
+        </div>
+
+        <div id="panel-url">
+          <form id="url-form">
+            <div class="field-group">
+              <label for="product-url">Product URL</label>
+              <input id="product-url" type="url" placeholder="Paste your product URL" required>
             </div>
+            <div id="sample-chips"></div>
+            <button type="submit" class="auth-submit">Analyze product →</button>
+          </form>
+
+          <div id="url-fallback-box" hidden>
+            <h3>Enter product details manually</h3>
+            <form id="url-fallback-form">
+              <input id="fallback-url" type="hidden">
+              <div class="field-group"><label for="fallback-name">Product name</label><input id="fallback-name" required></div>
+              <div class="field-group"><label for="fallback-category">Category</label><input id="fallback-category" required></div>
+              <div class="field-group"><label for="fallback-material">Material</label><input id="fallback-material" required></div>
+              <div class="field-group"><label for="fallback-weight">Weight</label><input id="fallback-weight" type="number" step="any" min="0.001" required></div>
+              <div class="field-group"><label for="fallback-weight-unit">Weight unit</label><select id="fallback-weight-unit"><option value="kg">kg</option><option value="g">g</option></select></div>
+              <div class="field-group"><label for="fallback-mfg-loc">Manufacturing location</label><input id="fallback-mfg-loc" required></div>
+              <div class="field-group"><label for="fallback-del-loc">Delivery location</label><input id="fallback-del-loc" required></div>
+              <div class="field-group"><label for="fallback-distance">Distance (km)</label><input id="fallback-distance" type="number" min="0" step="any" required></div>
+              <div class="field-group"><label for="fallback-mode">Transport mode</label><select id="fallback-mode"><option value="Ship">Ship</option><option value="Rail">Rail</option><option value="Road / Truck">Road / Truck</option><option value="Air">Air</option></select></div>
+              <button type="submit" class="auth-submit">Calculate footprint →</button>
+            </form>
+          </div>
+        </div>
+
+        <div id="panel-manual" hidden>
+          <form id="manual-form">
+            <div class="field-group"><label for="manual-name">Product name</label><input id="manual-name" required></div>
+            <div class="field-group"><label for="manual-category">Category</label><input id="manual-category" required></div>
+            <div class="field-group"><label for="manual-material">Material</label><input id="manual-material" required></div>
+            <div class="field-group"><label for="manual-weight">Weight</label><input id="manual-weight" type="number" step="any" min="0.001" required></div>
+            <div class="field-group"><label for="manual-weight-unit">Weight unit</label><select id="manual-weight-unit"><option value="kg">kg</option><option value="g">g</option></select></div>
+            <div class="field-group"><label for="manual-mfg-loc">Manufacturing location</label><input id="manual-mfg-loc" required></div>
+            <div class="field-group"><label for="manual-del-loc">Delivery location</label><input id="manual-del-loc" required></div>
+            <div class="field-group"><label for="manual-distance">Distance (km)</label><input id="manual-distance" type="number" min="0" step="any" required></div>
+            <div class="field-group"><label for="manual-mode">Transport mode</label><select id="manual-mode"><option value="Ship">Ship</option><option value="Rail">Rail</option><option value="Road / Truck">Road / Truck</option><option value="Air">Air</option></select></div>
+            <button type="submit" class="auth-submit">Calculate footprint →</button>
           </form>
         </div>
       </div>
 
-      <!-- Option 2: Manual Product Analyzer -->
-      <div id="panel-manual" class="tab-panel" role="tabpanel" aria-labelledby="tab-manual" hidden>
-        <h2>Manual Product Analyzer</h2>
-        <p class="panel-desc">
-          Enter product and shipping details below to calculate an estimated carbon footprint using
-          documented demo emission factors.
-        </p>
+      <div id="error-banner" class="error-banner" hidden></div>
 
-        <form id="manual-form" class="form-grid" novalidate>
-          <div class="form-group">
-            <label for="manual-name">Product Name</label>
-            <input type="text" id="manual-name" placeholder="e.g. Organic Cotton Tote Bag" required />
-          </div>
-
-          <div class="form-group">
-            <label for="manual-category">Category</label>
-            <input type="text" id="manual-category" placeholder="e.g. Accessories" required />
-          </div>
-
-          <div class="form-group">
-            <label for="manual-material">Material</label>
-            <select id="manual-material" required>
-              <option value="">Select material...</option>
-              <option value="Organic Cotton">Organic Cotton (3.8 kg CO2e/kg)</option>
-              <option value="Recycled Polyester">Recycled Polyester (2.1 kg CO2e/kg)</option>
-              <option value="Cotton">Cotton (5.5 kg CO2e/kg)</option>
-              <option value="Bamboo">Bamboo (1.8 kg CO2e/kg)</option>
-              <option value="Stainless Steel">Stainless Steel (6.2 kg CO2e/kg)</option>
-              <option value="Aluminum">Aluminum (11.5 kg CO2e/kg)</option>
-              <option value="Glass">Glass (1.4 kg CO2e/kg)</option>
-              <option value="Recycled Paper">Recycled Paper (0.9 kg CO2e/kg)</option>
-              <option value="Wood">Wood (1.1 kg CO2e/kg)</option>
-              <option value="Plastic (HDPE/ABS)">Plastic (HDPE/ABS) (3.4 kg CO2e/kg)</option>
-              <option value="Electronics (Mixed)">Electronics (Mixed) (28.0 kg CO2e/kg)</option>
-              <option value="Ceramic">Ceramic (1.6 kg CO2e/kg)</option>
-              <option value="Leather">Leather (17.0 kg CO2e/kg)</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="manual-weight">Product Weight</label>
-            <div class="input-with-unit">
-              <input type="number" id="manual-weight" step="0.01" min="0.01" placeholder="e.g. 0.45" required />
-              <select id="manual-weight-unit" aria-label="Weight unit">
-                <option value="kg" selected>kg</option>
-                <option value="g">grams</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="manual-mfg-loc">Manufacturing Location</label>
-            <input type="text" id="manual-mfg-loc" placeholder="e.g. Tiruppur" required />
-          </div>
-
-          <div class="form-group">
-            <label for="manual-del-loc">Delivery Location</label>
-            <input type="text" id="manual-del-loc" placeholder="e.g. Bengaluru" required />
-          </div>
-
-          <div class="form-group">
-            <label for="manual-distance">Transportation Distance (km)</label>
-            <input type="number" id="manual-distance" step="1" min="0" placeholder="e.g. 320" required />
-          </div>
-
-          <div class="form-group">
-            <label for="manual-mode">Transportation Mode</label>
-            <select id="manual-mode" required>
-              <option value="">Select mode...</option>
-              <option value="Ship / Sea">Ship / Sea (0.016 kg CO2e/tonne-km)</option>
-              <option value="Rail">Rail (0.028 kg CO2e/tonne-km)</option>
-              <option value="Road / Truck">Road / Truck (0.105 kg CO2e/tonne-km)</option>
-              <option value="Air">Air (0.602 kg CO2e/tonne-km)</option>
-            </select>
-          </div>
-
-          <div class="form-actions">
-            <button type="submit" class="btn-primary">Analyze Product</button>
-          </div>
-        </form>
-      </div>
-
-      <!-- Error / Status Banner -->
-      <div id="error-banner" class="alert-error" role="alert" hidden></div>
+      <section id="result-section" class="app-card" hidden>
+        <span class="auth-eyebrow">ANALYSIS REPORT</span>
+        <h2 id="result-name"></h2>
+        <p id="result-source"></p>
+        <div class="result-total">
+          <span>Total carbon footprint</span>
+          <strong id="result-total"></strong>
+          <span>kg CO₂e</span>
+        </div>
+        <div class="result-breakdown">
+          <div><span>Manufacturing</span><strong id="result-mfg-emissions"></strong><p id="result-mfg-factor"></p></div>
+          <div><span>Transportation</span><strong id="result-trans-emissions"></strong><p id="result-trans-factor"></p></div>
+        </div>
+        <div class="emissions-bar">
+          <div id="bar-mfg"></div>
+          <div id="bar-trans"></div>
+        </div>
+        <div class="percentage-row">
+          <span id="pct-mfg"></span>
+          <span id="pct-trans"></span>
+        </div>
+        <h3>Product information</h3>
+        <div class="result-info">
+          <p>Category: <strong id="result-category"></strong></p>
+          <p>Material: <strong id="info-material"></strong></p>
+          <p>Weight: <strong id="info-weight"></strong></p>
+          <p>Manufacturing: <strong id="info-mfg-loc"></strong></p>
+          <p>Delivery: <strong id="info-del-loc"></strong></p>
+          <p>Distance: <strong id="info-distance"></strong></p>
+          <p>Transport: <strong id="info-mode"></strong></p>
+        </div>
+        <p id="result-disclaimer" class="disclaimer"></p>
+      </section>
     </section>
+    <!-- Additional Integrated EcoCart Tools -->
+    <section id="eco-tools-section" class="card">
+      <h2>Sustainability Tools &amp; Analytics</h2>
+      <div class="tabs" role="tablist" aria-label="EcoCart Tools">
+        <button id="tool-tab-compare" class="tab-btn active" type="button">Product Comparison</button>
+        <button id="tool-tab-alt" class="tab-btn" type="button">Eco-Friendly Alternatives</button>
+        <button id="tool-tab-history" class="tab-btn" type="button">Analysis History</button>
+        <button id="tool-tab-monthly" class="tab-btn" type="button">Monthly Carbon Summary</button>
+        <button id="tool-tab-monitoring" class="tab-btn" type="button">Admin Monitoring</button>
+      </div>
 
-    <!-- Product Analysis Result -->
-    <section id="result-section" class="result-panel card" hidden>
-      <div class="result-header">
-        <div>
-          <span id="result-source" class="source-pill"></span>
-          <h2 id="result-name">Product Name</h2>
-          <p id="result-category" class="result-category">Category</p>
+      <!-- Feature 2: Product Comparison -->
+      <div id="tool-panel-compare" class="tool-panel">
+        <p class="panel-desc">Select two or more products from the dataset to compare their carbon footprints.</p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="compare-prod-1">Product 1</label>
+            <select id="compare-prod-1"></select>
+          </div>
+          <div class="form-group">
+            <label for="compare-prod-2">Product 2</label>
+            <select id="compare-prod-2"></select>
+          </div>
+          <div class="form-group">
+            <label for="compare-prod-3">Product 3 (Optional)</label>
+            <select id="compare-prod-3"></select>
+          </div>
         </div>
-        <div class="total-box">
-          <span class="total-label">Total Estimated Footprint</span>
-          <span id="result-total" class="total-value">0.000 kg CO2e</span>
+        <button id="btn-compare-products" type="button" class="btn-primary" style="margin-top:0.75rem;">Compare Products</button>
+        <div id="compare-error" class="alert-error" hidden></div>
+        <div id="compare-result" hidden style="margin-top:1rem;">
+          <p id="compare-summary" class="alert-info"></p>
+          <div id="compare-table-wrap"></div>
         </div>
       </div>
 
-      <!-- Metric Cards -->
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <span class="metric-title">Manufacturing Emissions</span>
-          <strong id="result-mfg-emissions" class="metric-value">0.000 kg CO2e</strong>
-          <span id="result-mfg-factor" class="metric-sub">Factor: --</span>
+      <!-- Feature 3: Eco-Friendly Alternatives -->
+      <div id="tool-panel-alt" class="tool-panel" hidden>
+        <p class="panel-desc">Select a product to find lower-carbon alternatives from the dataset.</p>
+        <div class="form-group">
+          <label for="alt-prod-select">Select Product</label>
+          <select id="alt-prod-select"></select>
         </div>
-        <div class="metric-card">
-          <span class="metric-title">Transportation Emissions</span>
-          <strong id="result-trans-emissions" class="metric-value">0.000 kg CO2e</strong>
-          <span id="result-trans-factor" class="metric-sub">Factor: --</span>
-        </div>
+        <button id="btn-find-alt" type="button" class="btn-primary" style="margin-top:0.75rem;">Find Alternatives</button>
+        <div id="alt-error" class="alert-error" hidden></div>
+        <div id="alt-result" hidden style="margin-top:1rem;"></div>
       </div>
 
-      <!-- Simple Breakdown Chart -->
-      <div class="chart-box">
-        <h3>Emissions Breakdown</h3>
-        <div class="stacked-bar" aria-label="Emissions breakdown bar">
-          <div id="bar-mfg" class="bar-segment bar-mfg" style="width: 50%"></div>
-          <div id="bar-trans" class="bar-segment bar-trans" style="width: 50%"></div>
-        </div>
-        <div class="chart-legend">
-          <div class="legend-item">
-            <span class="dot dot-mfg"></span>
-            <span>Manufacturing: <strong id="pct-mfg">0%</strong></span>
-          </div>
-          <div class="legend-item">
-            <span class="dot dot-trans"></span>
-            <span>Transportation: <strong id="pct-trans">0%</strong></span>
-          </div>
-        </div>
+      <!-- Feature: Analysis History & PDF Download -->
+      <div id="tool-panel-history" class="tool-panel" hidden>
+        <p class="panel-desc">View your saved carbon footprint analyses and download PDF reports.</p>
+        <button id="btn-load-history" type="button" class="btn-primary">Load Analysis History</button>
+        <div id="history-error" class="alert-error" hidden></div>
+        <div id="history-result" hidden style="margin-top:1rem;"></div>
       </div>
 
-      <!-- Product Information -->
-      <div class="info-box">
-        <h3>Product Information</h3>
-        <dl class="info-grid">
-          <div>
-            <dt>Material</dt>
-            <dd id="info-material">--</dd>
-          </div>
-          <div>
-            <dt>Weight</dt>
-            <dd id="info-weight">--</dd>
-          </div>
-          <div>
-            <dt>Manufacturing Location</dt>
-            <dd id="info-mfg-loc">--</dd>
-          </div>
-          <div>
-            <dt>Delivery Location</dt>
-            <dd id="info-del-loc">--</dd>
-          </div>
-          <div>
-            <dt>Transport Distance</dt>
-            <dd id="info-distance">--</dd>
-          </div>
-          <div>
-            <dt>Transport Mode</dt>
-            <dd id="info-mode">--</dd>
-          </div>
-        </dl>
+      <!-- Feature 5: Monthly Carbon Summary -->
+      <div id="tool-panel-monthly" class="tool-panel" hidden>
+        <p class="panel-desc">View your monthly carbon footprint trends (requires login).</p>
+        <button id="btn-load-monthly" type="button" class="btn-primary">Load Monthly Summary</button>
+        <div id="monthly-error" class="alert-error" hidden></div>
+        <div id="monthly-result" hidden style="margin-top:1rem;"></div>
       </div>
 
-      <p id="result-disclaimer" class="disclaimer"></p>
+      <!-- Feature 1: Admin Monitoring Dashboard -->
+      <div id="tool-panel-monitoring" class="tool-panel" hidden>
+        <p class="panel-desc">System-wide analysis monitoring (requires administrator login).</p>
+        <button id="btn-load-monitoring" type="button" class="btn-primary">Load Admin Monitoring</button>
+        <div id="monitoring-error" class="alert-error" hidden></div>
+        <div id="monitoring-result" hidden style="margin-top:1rem;"></div>
+      </div>
     </section>
-    </div>
   </main>
 
   <script src="script.js"></script>
+  <script src="admin_users.js"></script>
+  <script src="features.js"></script>
+
 </body>
 </html>
