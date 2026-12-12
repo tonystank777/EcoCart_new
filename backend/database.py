@@ -1,4 +1,5 @@
 
+import os
 import sqlite3
 from pathlib import Path
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -123,3 +124,80 @@ def verify_user_password(user, password):
         return False
 
     return check_password_hash(user["password_hash"], password)
+
+
+# ==========================================
+# ADMIN BOOTSTRAP
+# ==========================================
+
+def ensure_admin_user():
+    admin_email = os.environ.get(
+        "ADMIN_EMAIL", ""
+    ).strip().lower()
+
+    admin_password = os.environ.get(
+        "ADMIN_PASSWORD", ""
+    )
+
+    admin_name = os.environ.get(
+        "ADMIN_NAME", "EcoCart Admin"
+    ).strip()
+
+    # Skip bootstrap if admin credentials are not configured.
+    if not admin_email and not admin_password:
+        return
+
+    if not admin_email or not admin_password:
+        raise RuntimeError(
+            "Both ADMIN_EMAIL and ADMIN_PASSWORD are required."
+        )
+
+    if len(admin_password) < 12:
+        raise RuntimeError(
+            "Admin password must be at least 12 characters."
+        )
+
+    if not admin_name:
+        raise RuntimeError("ADMIN_NAME cannot be empty.")
+
+    password_hash = generate_password_hash(admin_password)
+
+    connection = get_db_connection()
+
+    try:
+        existing = connection.execute(
+            "SELECT id FROM users WHERE email = ?",
+            (admin_email,)
+        ).fetchone()
+
+        if existing:
+            connection.execute(
+                """
+                UPDATE users
+                SET name = ?,
+                    password_hash = ?,
+                    role = 'admin',
+                    is_active = 1
+                WHERE email = ?
+                """,
+                (admin_name, password_hash, admin_email)
+            )
+
+        else:
+            connection.execute(
+                """
+                INSERT INTO users
+                    (name, email, password_hash, role, is_active)
+                VALUES (?, ?, ?, 'admin', 1)
+                """,
+                (admin_name, admin_email, password_hash)
+            )
+
+        connection.commit()
+
+    except Exception:
+        connection.rollback()
+        raise
+
+    finally:
+        connection.close()

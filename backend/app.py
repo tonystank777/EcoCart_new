@@ -11,7 +11,7 @@ import pandas as pd
 from claim_verifier import verify_claims
 from auth import auth_bp
 from admin_routes import admin_bp
-from database import init_db, get_db_connection
+from database import init_db, get_db_connection, ensure_admin_user
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -43,8 +43,12 @@ app.register_blueprint(auth_bp)
 app.register_blueprint(admin_bp)
 app.register_blueprint(features_bp)
 
-# Initialize database
+# ==========================================
+# DATABASE INITIALIZATION + ADMIN BOOTSTRAP
+# ==========================================
+
 init_db()
+ensure_admin_user()
 
 
 # ==========================================
