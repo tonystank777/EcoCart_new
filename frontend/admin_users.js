@@ -444,9 +444,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 analyses.forEach(analysis => {
                     const item = document.createElement("li");
 
+                    const carbonVal = analysis.total_kg_co2e ?? analysis.total_carbon_kg ?? analysis.total_carbon;
                     item.textContent =
                         `Date: ${analysis.created_at ?? "N/A"} | ` +
-                        `Carbon: ${analysis.total_carbon_kg ?? analysis.total_carbon ?? "N/A"} kg CO₂e`;
+                        `Carbon: ${carbonVal !== null && carbonVal !== undefined ? Number(carbonVal).toFixed(3) : "N/A"} kg CO₂e`;
 
                     list.appendChild(item);
                 });
