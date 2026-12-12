@@ -483,20 +483,37 @@ def verify_eco_claims():
 
     data = request.get_json(silent=True) or {}
 
+    raw_product_id = str(data.get("product_id", "")).strip().upper()
     raw_url = str(data.get("url", "")).strip()
     description = str(data.get("description", "")).strip()
 
-    if not raw_url and not description:
+    if not raw_product_id and not raw_url and not description:
         return jsonify({
             "error": (
-                "Please provide a product URL or a product "
+                "Please provide a Product ID, Product URL, or a product "
                 "description/advertisement."
             )
         }), 400
 
     matched_product = None
 
-    if raw_url:
+    if raw_product_id:
+        try:
+            df = load_dataset()
+            matches = df[df["product_id"].astype(str).str.strip().str.upper() == raw_product_id]
+            if matches.empty:
+                return jsonify({"error": f"Product ID '{raw_product_id}' not found in dataset."}), 404
+            row = matches.iloc[0]
+            matched_product = {
+                "product_id": str(row["product_id"]),
+                "product_name": str(row["product_name"]),
+                "category": str(row["category"]),
+                "product_url": str(row["product_url"]),
+                "material": str(row["material"]),
+            }
+        except Exception as exc:
+            return jsonify({"error": f"Unable to read local dataset: {exc}"}), 500
+    elif raw_url:
         is_valid, error_msg = validate_http_url(raw_url)
 
         if not is_valid:

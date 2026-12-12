@@ -99,10 +99,12 @@ def verify_claims(
 
 def _evaluate_single_claim(claim: str, matched_product: dict[str, Any] | None) -> dict[str, Any]:
     """Classify a single claim into Supported, Contradicted, or Insufficient Evidence."""
-    material = matched_product.get("material") if matched_product else None
+    material = str(matched_product.get("material", "")).strip() if matched_product else ""
+    material_lower = material.lower()
+    non_bio_lower = {m.lower() for m in NON_BIODEGRADABLE_MATERIALS}
 
     if claim in ("100% Organic Cotton", "Organic Cotton"):
-        if material == "Organic Cotton":
+        if material_lower == "organic cotton":
             ref = STANDARD_REFERENCES["GOTS"]
             return {
                 "claim": claim,
@@ -121,7 +123,7 @@ def _evaluate_single_claim(claim: str, matched_product: dict[str, Any] | None) -
                 ),
                 "missing_evidence": "Lot-specific GOTS certificate number is not stored in the demo dataset.",
             }
-        if material and material != "Organic Cotton":
+        if material and material_lower != "organic cotton":
             return {
                 "claim": claim,
                 "status": "Contradicted",
@@ -137,7 +139,7 @@ def _evaluate_single_claim(claim: str, matched_product: dict[str, Any] | None) -
             }
 
     if claim in ("100% Biodegradable", "Biodegradable"):
-        if material in NON_BIODEGRADABLE_MATERIALS:
+        if material_lower in non_bio_lower:
             return {
                 "claim": claim,
                 "status": "Contradicted",
@@ -155,7 +157,7 @@ def _evaluate_single_claim(claim: str, matched_product: dict[str, Any] | None) -
             }
 
     if claim == "Recycled Material":
-        if material in ("Recycled Polyester", "Recycled Paper"):
+        if material_lower in ("recycled polyester", "recycled paper"):
             return {
                 "claim": claim,
                 "status": "Supported",

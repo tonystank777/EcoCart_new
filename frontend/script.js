@@ -500,15 +500,16 @@ const claimsList = document.getElementById("claims-list");
 claimsForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
+  const productIdVal = (document.getElementById("claims-product-id")?.value || "").trim();
   const urlVal = document.getElementById("claims-url").value.trim();
 
   const descVal = document.getElementById(
     "claims-description"
   ).value.trim();
 
-  if (!urlVal && !descVal) {
+  if (!productIdVal && !urlVal && !descVal) {
     claimsError.textContent =
-      "Please enter a product URL or paste a product description/advertisement.";
+      "Please enter a Product ID, Product URL, or paste a product description/advertisement.";
 
     claimsError.hidden = false;
     claimsResults.hidden = true;
@@ -536,6 +537,7 @@ claimsForm.addEventListener("submit", async (event) => {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
+        product_id: productIdVal,
         url: urlVal,
         description: descVal
       })
