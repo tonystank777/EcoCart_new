@@ -19,3 +19,11 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# Local SQLite database
+backend/instance/
+
+
+# Backup files
+*_backup.*
+*backup*
