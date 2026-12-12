@@ -1,11 +1,11 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#073f32">
-  <title>EcoCart | Sustainable Shopping</title>
+  <title>EcoCart | AI-Powered Company Eco-Claim Verification</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,10 +18,13 @@
       <div class="visual-overlay"></div>
 
       <div class="visual-top">
-        <a class="brand" href="#">
-          <span class="brand-icon">E</span>
-          <span>EcoCart<span class="brand-dot">.</span></span>
-        </a>
+        <div class="brand-container">
+          <a class="brand" href="#">
+            <span class="brand-icon">E</span>
+            <span>EcoCart<span class="brand-dot">.</span></span>
+          </a>
+          <span class="brand-tagline">AI-Powered Company Eco-Claim Verification</span>
+        </div>
         <span class="visual-tag">SHOP CONSCIOUSLY</span>
       </div>
 
@@ -62,8 +65,13 @@
 
     <section class="auth-panel">
       <div class="auth-mobile-brand">
-        <span class="brand-icon">E</span>
-        <span>EcoCart<span class="brand-dot">.</span></span>
+        <div class="brand-container">
+          <a class="brand" href="#">
+            <span class="brand-icon">E</span>
+            <span>EcoCart<span class="brand-dot">.</span></span>
+          </a>
+          <span class="brand-tagline">AI-Powered Company Eco-Claim Verification</span>
+        </div>
       </div>
 
       <div class="auth-card">
@@ -143,10 +151,13 @@
   </main>
 
   <header class="topbar" id="app-header" hidden>
-    <a class="brand app-brand" href="#">
-      <span class="brand-icon">E</span>
-      <span>EcoCart<span class="brand-dot">.</span></span>
-    </a>
+    <div class="brand-container">
+      <a class="brand app-brand" href="#">
+        <span class="brand-icon">E</span>
+        <span>EcoCart<span class="brand-dot">.</span></span>
+      </a>
+      <span class="brand-tagline">AI-Powered Company Eco-Claim Verification</span>
+    </div>
     <div id="header-user" class="header-actions">
       <span id="header-user-name"></span>
       <button id="logout-btn" class="btn-secondary" type="button">Logout</button>
@@ -339,6 +350,7 @@
         <p id="result-disclaimer" class="disclaimer"></p>
       </section>
     </section>
+
     <!-- Additional Integrated EcoCart Tools -->
     <section id="eco-tools-section" class="card">
       <h2>Sustainability Tools &amp; Analytics</h2>
@@ -350,7 +362,6 @@
         <button id="tool-tab-monitoring" class="tab-btn" type="button">Admin Monitoring</button>
       </div>
 
-      <!-- Feature 2: Product Comparison -->
       <div id="tool-panel-compare" class="tool-panel">
         <p class="panel-desc">Select two or more products from the dataset to compare their carbon footprints.</p>
         <div class="form-grid">
@@ -375,7 +386,6 @@
         </div>
       </div>
 
-      <!-- Feature 3: Eco-Friendly Alternatives -->
       <div id="tool-panel-alt" class="tool-panel" hidden>
         <p class="panel-desc">Select a product to find lower-carbon alternatives from the dataset.</p>
         <div class="form-group">
@@ -387,7 +397,6 @@
         <div id="alt-result" hidden style="margin-top:1rem;"></div>
       </div>
 
-      <!-- Feature: Analysis History & PDF Download -->
       <div id="tool-panel-history" class="tool-panel" hidden>
         <p class="panel-desc">View your saved carbon footprint analyses and download PDF reports.</p>
         <button id="btn-load-history" type="button" class="btn-primary">Load Analysis History</button>
@@ -395,7 +404,6 @@
         <div id="history-result" hidden style="margin-top:1rem;"></div>
       </div>
 
-      <!-- Feature 5: Monthly Carbon Summary -->
       <div id="tool-panel-monthly" class="tool-panel" hidden>
         <p class="panel-desc">View your monthly carbon footprint trends (requires login).</p>
         <button id="btn-load-monthly" type="button" class="btn-primary">Load Monthly Summary</button>
@@ -403,7 +411,6 @@
         <div id="monthly-result" hidden style="margin-top:1rem;"></div>
       </div>
 
-      <!-- Feature 1: Admin Monitoring Dashboard -->
       <div id="tool-panel-monitoring" class="tool-panel" hidden>
         <p class="panel-desc">System-wide analysis monitoring (requires administrator login).</p>
         <button id="btn-load-monitoring" type="button" class="btn-primary">Load Admin Monitoring</button>
@@ -419,3 +426,4 @@
 
 </body>
 </html>
+```
