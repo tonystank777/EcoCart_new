@@ -1,11 +1,11 @@
-# EcoCart – AI-Powered Sustainable Shopping Analyzer
+# ECOCART - SUSTAINABLE SHOPPING ANALYZER
 
 **Project Documentation**
 
 ---
 
 ## 1. Abstract
-**EcoCart** is a full-stack web application designed to help users evaluate product sustainability by combining **AI-Powered Company Eco-Claim Verification** with a **Product Carbon Footprint Analyzer**. Built with Python Flask, Pandas, SQLite, and HTML/CSS/JavaScript, EcoCart verifies environmental marketing claims against a locally maintained 50-product CSV dataset (`products.csv`) and public standard references, while calculating manufacturing and transportation carbon footprints (`kg CO2e`). The system includes user authentication, per-user analysis history, monthly carbon analytics, 2–3 product comparison, eco-friendly alternative recommendations, downloadable PDF reports, and an Admin Dashboard. All carbon values and claim-verification outputs are educational prototype estimates and do not scrape external e-commerce websites.
+**EcoCart** is a full-stack web application designed to help users evaluate product sustainability by combining **Pattern-Based and Rule-Based Eco-Claim Verification** with a **Product Carbon Footprint Analyzer**. Built with Python Flask, Pandas, SQLite, and HTML/CSS/JavaScript, EcoCart verifies environmental marketing claims against a locally maintained 50-product CSV dataset (`products.csv`) and public standard references, while calculating manufacturing and transportation carbon footprints (`kg CO2e`). The system includes user authentication, per-user analysis history, monthly carbon analytics, 2–3 product comparison, eco-friendly alternative recommendations, downloadable PDF reports, and an Admin Dashboard. All carbon values and claim-verification outputs are educational prototype estimates and do not scrape external e-commerce websites.
 
 ---
 
@@ -18,6 +18,7 @@ Consumers increasingly encounter sustainability claims such as *"100% Organic Co
 - Consumers cannot easily verify whether environmental marketing claims match a product's actual material composition.
 - Estimating manufacturing and transportation emissions manually requires unit conversions (`grams` to `kg`, `kg` to `tonnes`) and emission factor lookups.
 - Scraping live e-commerce websites is unreliable and unsuitable for academic prototypes.
+- Users lack a unified platform for environmental claim verification and product carbon footprint analysis.
 
 ---
 
@@ -37,7 +38,7 @@ Consumers increasingly encounter sustainability claims such as *"100% Organic Co
 ---
 
 ## 6. System Requirements & Technology Stack
-- **Backend**: Python 3.14, Flask 3.1, Pandas, Gunicorn
+- **Backend**: Python 3.14.8, Flask 3.1, Pandas, Gunicorn
 - **Database**: SQLite (`backend/instance/ecocart.db`)
 - **Frontend**: HTML5, CSS3, Vanilla JavaScript (Fetch API)
 - **Hosting**: Render (`gunicorn app:app`)
@@ -70,12 +71,14 @@ EcoCart follows a modular three-tier architecture:
 - **Product URL Analyzer (`POST /api/analyze/url`)**: Checks `products.csv` first; unmatched external URLs (Amazon, Flipkart, Meesho) trigger a manual fallback form with the URL retained.
 - **Manual Product Analyzer (`POST /api/analyze/manual`)**: Validates finite numeric inputs (`math.isfinite()`) and computes emissions.
 - **Eco-Claim Verification (`POST /api/claims/verify`, `backend/claim_verifier.py`)**:
-  - Accepts an optional **Product ID** (`#claims-product-id`), optional **Product URL** (`#claims-url`), and **Environmental Claim** text.
+  - Implements **Pattern-Based Environmental Claim Extraction** (regex) and **Rule-Based Evidence Verification** in Python—no ML model, deep learning model, or LLM is used.
+  - Accepts an optional **Product ID** (`#claims-product-id`), optional **Product URL** (`#claims-url`), and **environmental claim text** (`#claims-description`).
   - **Product ID-based lookup** (commit `a054b5f`): Looks up `product_id` in `products.csv` and normalizes `material` (`.strip().lower()`) before evaluating claims.
   - Classifies claims into:
     - **Supported (Green)**: Local dataset material directly supports the claim (e.g., `P001` `Organic Cotton` + `100% Organic Cotton`; `P004` `Recycled Polyester` + `Recycled Material`).
     - **Contradicted (Red)**: Local dataset material conflicts with the claim (e.g., `P015` `Plastic (HDPE/ABS)` + `Organic Cotton`; `P002` `Stainless Steel` + `100% Biodegradable`).
     - **Insufficient Evidence (Orange)**: Broad claims (`Carbon Neutral`, `Eco-Friendly Manufacturing`, `Sustainable Product`) or unverified external URLs without direct proof.
+  - Mentions **GOTS**, **ISO 14021**, and **FTC Green Guides** as reference standards only; external certification databases and sustainability reports are not queried.
 
 ---
 
