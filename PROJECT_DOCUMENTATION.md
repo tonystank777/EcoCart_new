@@ -1,243 +1,98 @@
-# EcoCart – Product Carbon Footprint Analyzer
+# EcoCart – AI-Powered Sustainable Shopping Analyzer
 
-**Academic Project Documentation**
-
----
-
-## 1. Project Title
-**EcoCart – Product Carbon Footprint Analyzer**
+**Project Documentation**
 
 ---
 
-## 2. Abstract
-**EcoCart** is a web-based prototype application designed to estimate the carbon footprint of consumer products in kilograms of carbon dioxide equivalent (`kg CO2e`). Built with a Python Flask backend, Pandas for local CSV dataset processing, and a responsive HTML/CSS/JavaScript frontend, the system provides two primary analysis workflows: a **Product URL Analyzer** and a **Manual Product Analyzer**. When a user submits a product URL, EcoCart checks a locally maintained CSV dataset (`products.csv`) containing 50 demo products. If a match is found, it retrieves the stored product attributes and emission estimates. If no match is found (such as for external Amazon, Flipkart, or Meesho URLs), the system does not scrape external websites; instead, it presents a manual fallback form that retains the submitted URL and calculates emissions from user-provided details. All emission factors and calculations are educational prototype estimates and are not scientifically verified lifecycle assessments.
+## 1. Abstract
+**EcoCart** is a full-stack web application designed to help users evaluate product sustainability by combining **AI-Powered Company Eco-Claim Verification** with a **Product Carbon Footprint Analyzer**. Built with Python Flask, Pandas, SQLite, and HTML/CSS/JavaScript, EcoCart verifies environmental marketing claims against a locally maintained 50-product CSV dataset (`products.csv`) and public standard references, while calculating manufacturing and transportation carbon footprints (`kg CO2e`). The system includes user authentication, per-user analysis history, monthly carbon analytics, 2–3 product comparison, eco-friendly alternative recommendations, downloadable PDF reports, and an Admin Dashboard. All carbon values and claim-verification outputs are educational prototype estimates and do not scrape external e-commerce websites.
 
 ---
 
-## 3. Introduction
-Consumer awareness of environmental sustainability has grown significantly, yet estimating the carbon footprint of everyday products remains difficult for general shoppers. Full Lifecycle Assessments (LCAs) require extensive supply-chain data and specialized databases. **EcoCart** addresses this gap at an educational prototype level by offering a clean, transparent web dashboard where users can either look up pre-configured demo products by URL or manually enter product material, weight, and transportation details to view an immediate breakdown of manufacturing and transportation emissions.
+## 2. Introduction
+Consumers increasingly encounter sustainability claims such as *"100% Organic Cotton"*, *"100% Biodegradable"*, and *"Carbon Neutral"*, yet lack accessible tools to check whether those claims are supported by product data. EcoCart provides a unified, transparent sustainability dashboard that pairs evidence-grounded claim verification with carbon footprint estimation.
 
 ---
 
-## 4. Problem Statement
-- Consumers rarely have access to transparent, easy-to-understand carbon footprint estimates when evaluating products.
-- Existing sustainability tools are often complex, proprietary, or inaccessible for quick educational demonstrations.
-- Scraping live e-commerce websites is unreliable, legally restricted, and unnecessary for demonstrating carbon footprint estimation logic.
-
-Therefore, there is a need for a lightweight, self-contained prototype that demonstrates product carbon footprint estimation using a local dataset and transparent mathematical formulas.
+## 3. Problem Statement
+- Consumers cannot easily verify whether environmental marketing claims match a product's actual material composition.
+- Estimating manufacturing and transportation emissions manually requires unit conversions (`grams` to `kg`, `kg` to `tonnes`) and emission factor lookups.
+- Scraping live e-commerce websites is unreliable and unsuitable for academic prototypes.
 
 ---
 
-## 5. Project Objectives
-1. Provide a simple, responsive, green-and-white sustainability dashboard with two focused workflows: **Product URL Analyzer** and **Manual Product Analyzer**.
-2. Maintain a local CSV dataset of 50 realistic demo products (`P001`–`P050`) with unique `https://ecocart.demo/product/<ID>` URLs.
-3. Validate submitted HTTP/HTTPS URLs without scraping external e-commerce websites, falling back to a manual product details form when a URL is not found in the local dataset.
-4. Calculate manufacturing, transportation, and total carbon emissions (`kg CO2e`) using documented demo emission factors and unit conversions (`kg` and `grams` to `kg`, and `kg` to `tonnes`).
-5. Present results clearly with metric cards, a stacked percentage breakdown bar, and an explicit prototype-estimate disclaimer.
+## 4. Objectives
+1. Provide a secure, role-based web application with user registration, login, and admin management.
+2. Implement **Product ID-based** and **URL-based** eco-claim verification (`Supported`, `Contradicted`, `Insufficient Evidence`) without inventing certifications or scraping external sites.
+3. Calculate manufacturing, transportation, and total carbon footprints (`kg CO2e`) from `products.csv` or manual input.
+4. Provide product comparison (2–3 products), eco-friendly alternatives, user analysis history, monthly carbon summaries, and downloadable PDF reports.
+5. Provide an Admin Dashboard for user management and system-wide carbon monitoring.
 
 ---
 
-## 6. Existing System
-In traditional or manual workflows:
-- Users must search through scattered sustainability reports or spreadsheets to estimate product emissions.
-- Manual calculations require looking up material emission factors, converting units (grams to kilograms, kilograms to tonnes), and computing transport emissions by hand.
-- No unified, interactive interface exists to combine quick URL-based dataset lookup with manual fallback estimation.
+## 5. Existing System vs. Proposed System
+- **Existing System**: Fragmented spreadsheets, manual unit conversions, and unverified marketing claims with no centralized history or reporting.
+- **Proposed System (EcoCart)**: A local-first Flask + SQLite web application with automated validation, transparent formulas, evidence-grounded claim classification, PDF reporting, and admin monitoring.
 
 ---
 
-## 7. Proposed System
-The proposed **EcoCart** system provides:
-- **Unified Web Interface**: A single-page dashboard (`index.html`) served by Flask with tab-based navigation between URL analysis and manual analysis.
-- **Local Dataset Lookup**: Fast, exact-match URL lookup against `backend/dataset/products.csv` using Pandas.
-- **Graceful External URL Fallback**: Accepts valid `http://` and `https://` URLs from any domain (e.g., Amazon, Flipkart, Meesho) and, when unmatched, displays a manual details form with the submitted URL preserved.
-- **Automated Validation & Calculation**: Validates finite numeric inputs (`math.isfinite()`), converts grams to kilograms on the client, and computes manufacturing, transportation, and total emissions on the server.
+## 6. System Requirements & Technology Stack
+- **Backend**: Python 3.14, Flask 3.1, Pandas, Gunicorn
+- **Database**: SQLite (`backend/instance/ecocart.db`)
+- **Frontend**: HTML5, CSS3, Vanilla JavaScript (Fetch API)
+- **Hosting**: Render (`gunicorn app:app`)
 
 ---
 
-## 8. System Requirements
-
-### Hardware Requirements
-- **Processor**: Dual-core CPU (Intel Core i3 or equivalent)
-- **RAM**: 4 GB minimum
-- **Storage**: 100 MB free disk space
-- **Display**: Standard desktop or mobile screen (responsive layout)
-
-### Software Requirements
-- **Operating System**: Windows 10 / 11 (or Linux/macOS)
-- **Python**: Python 3.x (tested on Python 3.14.8)
-- **Python Packages** (`backend/requirements.txt`):
-  - `Flask==3.1.0` (tested with `3.1.3`)
-  - `pandas==2.2.3` (tested with `3.1.2`)
-- **Web Browser**: Any modern browser (Chrome, Edge, Firefox)
+## 7. System Architecture
+EcoCart follows a modular three-tier architecture:
+1. **Presentation Layer (`frontend/`)**: `index.html`, `style.css`, `script.js`, `admin_users.js`, `features.js`.
+2. **Application Layer (`backend/`)**: `app.py` (core routes), `auth.py` (`auth_bp`), `admin_routes.py` (`admin_bp`), `features_routes.py` (`features_bp`), `claim_verifier.py`.
+3. **Data Layer**: `backend/dataset/products.csv` (50 demo products) and `backend/instance/ecocart.db` (SQLite).
 
 ---
 
-## 9. Technologies Used
-| Layer | Technology | Purpose |
-| :--- | :--- | :--- |
-| **Frontend** | HTML5, CSS3, Vanilla JavaScript | Dashboard UI, tab navigation, form validation, Fetch API calls, and stacked breakdown chart |
-| **Backend** | Python, Flask | REST API endpoints (`/api/analyze/url`, `/api/analyze/manual`, `/api/sample-urls`, `/api/health`) and static file serving |
-| **Data Processing** | Pandas | Reading and querying `products.csv` |
-| **Dataset** | CSV (`products.csv`) | Local storage of 50 demo products |
+## 8. Dataset Description
+`backend/dataset/products.csv` contains **50 educational demo products** (`P001`–`P050`) across Apparel, Clothing, Electronics, Home & Kitchen, Home Appliances, Furniture, Personal Care, Stationery, Footwear, Office Supplies, Outdoor, Groceries, and Accessories. Each product has a unique demo URL (`https://ecocart.demo/product/P001`–`P050`), material, weight (`kg`), manufacturing/delivery locations, transport distance (`km`), transport mode, and pre-computed demo emissions.
 
 ---
 
-## 10. System Architecture
-
-```text
-+-------------------------------------------------------+
-|                   Frontend (Browser)                  |
-|  index.html + style.css + script.js                   |
-|  - Product URL Analyzer (with External URL Fallback)  |
-|  - Manual Product Analyzer (kg / grams selector)      |
-|  - Result Cards & Stacked Breakdown Chart             |
-+---------------------------+---------------------------+
-                            | HTTP / JSON (Fetch API)
-                            v
-+-------------------------------------------------------+
-|                Backend (Flask REST API)               |
-|  backend/app.py                                       |
-|  - URL Validation (urllib.parse.urlparse)             |
-|  - Numeric Validation (math.isfinite, bounds)         |
-|  - Carbon Emission Calculator                         |
-+---------------------------+---------------------------+
-                            | Pandas (read_csv)
-                            v
-+-------------------------------------------------------+
-|                Local Dataset (CSV)                    |
-|  backend/dataset/products.csv (50 demo products)      |
-+-------------------------------------------------------+
-```
+## 9. Carbon Calculation Methodology
+1. **Unit Conversion**: Grams are converted to kilograms (`weight_g / 1000`) on the client before submission.
+2. **Manufacturing Emissions (`kg CO2e`)**: `round(weight_kg * material_factor, 3)`
+3. **Transportation Emissions (`kg CO2e`)**: `round((weight_kg * distance_km * transport_factor) / 1000.0, 3)`
+   - Factors (`kg CO2e/tonne-km`): `Ship / Sea (0.016)`, `Rail (0.028)`, `Road / Truck (0.105)`, `Air (0.602)`
+4. **Total Carbon Footprint (`kg CO2e`)**: `round(manufacturing + transportation, 3)`
 
 ---
 
-## 11. Module Description
-
-### 11.1 Product URL Analyzer
-Accepts any valid `http://` or `https://` URL. Validates the URL format both client-side (`new URL()`) and server-side (`urllib.parse.urlparse`), rejecting empty strings, malformed hosts, and unsupported schemes such as `javascript:` or `file:`.
-
-### 11.2 Local CSV Dataset Lookup
-Normalizes the submitted URL (trimming whitespace, removing trailing slashes, lowercasing) and searches `products.csv` via Pandas. If matched, it returns `matched: true` with the stored product details and emissions.
-
-### 11.3 Manual Product Analyzer
-Allows users to enter Product Name, Category, Material, Product Weight (`kg` or `grams`), Manufacturing Location, Delivery Location, Transportation Distance (`km`), and Transportation Mode. The same calculation endpoint (`POST /api/analyze/manual`) also powers the external URL fallback form.
-
-### 11.4 Carbon Emission Calculator
-Validates all required text fields, material/mode keys, and finite numeric bounds (`weight_kg > 0`, `transport_distance_km >= 0`), then computes manufacturing, transportation, and total emissions in `kg CO2e` rounded to 3 decimal places.
-
-### 11.5 Results and Emission Breakdown
-Displays the analysis source pill, product name and category, total footprint card, individual manufacturing and transportation cards with their emission factors, a percentage-based stacked bar chart, a product information grid, and the prototype disclaimer.
+## 10. Product Analysis & Eco-Claim Verification
+- **Product URL Analyzer (`POST /api/analyze/url`)**: Checks `products.csv` first; unmatched external URLs (Amazon, Flipkart, Meesho) trigger a manual fallback form with the URL retained.
+- **Manual Product Analyzer (`POST /api/analyze/manual`)**: Validates finite numeric inputs (`math.isfinite()`) and computes emissions.
+- **Eco-Claim Verification (`POST /api/claims/verify`, `backend/claim_verifier.py`)**:
+  - Accepts an optional **Product ID** (`#claims-product-id`), optional **Product URL** (`#claims-url`), and **Environmental Claim** text.
+  - **Product ID-based lookup** (commit `a054b5f`): Looks up `product_id` in `products.csv` and normalizes `material` (`.strip().lower()`) before evaluating claims.
+  - Classifies claims into:
+    - **Supported (Green)**: Local dataset material directly supports the claim (e.g., `P001` `Organic Cotton` + `100% Organic Cotton`; `P004` `Recycled Polyester` + `Recycled Material`).
+    - **Contradicted (Red)**: Local dataset material conflicts with the claim (e.g., `P015` `Plastic (HDPE/ABS)` + `Organic Cotton`; `P002` `Stainless Steel` + `100% Biodegradable`).
+    - **Insufficient Evidence (Orange)**: Broad claims (`Carbon Neutral`, `Eco-Friendly Manufacturing`, `Sustainable Product`) or unverified external URLs without direct proof.
 
 ---
 
-### 11.6 AI-Powered Company Eco-Claim Verification (`backend/claim_verifier.py`)
-Accepts a product URL and/or pasted product description/advertisement via `POST /api/claims/verify`. Extracts environmental claims (such as `100% Organic Cotton`, `100% Biodegradable`, `Carbon Neutral`, `Eco-Friendly Manufacturing`, `Sustainable Product`, and `Recycled Material`) and classifies each into **Supported**, **Contradicted**, or **Insufficient Evidence** using evidence-grounded rules against `products.csv` and verified public standard references (GOTS, ISO 14021, FTC Green Guides). When external source access is unavailable or no direct evidence exists, it highlights missing evidence and returns **Insufficient Evidence** without inventing certifications or URLs.
-
-## 12. Dataset Description (50 Demo Products)
-The local dataset `backend/dataset/products.csv` contains **50 demo products** (`P001`–`P050`) across categories including Apparel, Clothing, Electronics, Home & Kitchen, Home & Living, Home Appliances, Furniture, Personal Care, Stationery, Footwear, Office Supplies, Outdoor, Groceries, and Accessories.
-
-**Dataset Schema (13 Columns):**
-- `product_id` (`P001`–`P050`)
-- `product_name`
-- `category`
-- `product_url` (`https://ecocart.demo/product/P001` – `P050`)
-- `material`
-- `weight_kg`
-- `manufacturing_location`
-- `delivery_location`
-- `transport_distance_km`
-- `transport_mode`
-- `manufacturing_emission_factor`
-- `manufacturing_emissions_kg`
-- `transport_emissions_kg`
+## 11. User Authentication, History, Analytics & Admin Management
+- **Authentication (`backend/auth.py`)**: Password hashing via `werkzeug.security`, session cookies, `login_required` (`401`), and `admin_required` (`403`).
+- **Analysis History & Monthly Summary (`backend/features_routes.py`)**: Saves authenticated analyses to `analysis_history`, provides `GET /api/user/history`, `GET /api/user/monthly-summary`, and pure-Python `%PDF-1.4` report downloads (`GET /api/reports/analysis/<id>/pdf`).
+- **Admin Management (`backend/admin_routes.py`)**: User search, active/inactive filtering, user details with 3-decimal carbon history, account activation/deactivation, safe deletion, `/api/admin/stats`, and `/api/admin/monitoring`.
 
 ---
 
-## 13. Carbon Emission Calculation Methodology
-All calculations use simplified educational demo factors:
-
-1. **Unit Conversion (Frontend)**:
-   $$\text{Weight (kg)} = \begin{cases} \text{Weight} / 1000 & \text{if unit is grams} \\ \text{Weight} & \text{if unit is kg} \end{cases}$$
-2. **Manufacturing Emissions (`kg CO2e`)**:
-   $$\text{Manufacturing Emissions} = \text{round}(\text{Weight (kg)} \times \text{Material Factor}, 3)$$
-3. **Transportation Emissions (`kg CO2e`)**:
-   $$\text{Transportation Emissions} = \text{round}\left(\frac{\text{Weight (kg)} \times \text{Distance (km)} \times \text{Transport Factor}}{1000}, 3\right)$$
-4. **Total Carbon Footprint (`kg CO2e`)**:
-   $$\text{Total Emissions} = \text{round}(\text{Manufacturing Emissions} + \text{Transportation Emissions}, 3)$$
-
-**Documented Demo Material Factors (`kg CO2e / kg`):**
-`Recycled Paper (0.9)`, `Wood (1.1)`, `Glass (1.4)`, `Ceramic (1.6)`, `Bamboo (1.8)`, `Recycled Polyester (2.1)`, `Plastic (HDPE/ABS) (3.4)`, `Organic Cotton (3.8)`, `Cotton (5.5)`, `Stainless Steel (6.2)`, `Aluminum (11.5)`, `Leather (17.0)`, `Electronics (Mixed) (28.0)`.
+## 12. Testing, Deployment, Limitations & Future Enhancements
+- **Testing**: Verified via `py_compile`, `git diff --check`, Flask `test_client()` regression suite, and live browser testing on both `http://127.0.0.1:5000/` and `https://ecocart-new.onrender.com/`.
+- **Deployment**: Configured for Render (`Root Directory: backend`, `Build: pip install -r requirements.txt`, `Start: gunicorn app:app`, `SECRET_KEY` env var).
+- **Limitations**: Demo emission factors are educational assumptions; Render Free tier uses an ephemeral filesystem for SQLite; live external certification databases are not queried.
+- **Future Enhancements**: Managed PostgreSQL persistence, multi-material BOMs, and verified LCA database integration.
 
 ---
 
-## 14. Transportation Emission Factors
-| Transportation Mode | Emission Factor (`kg CO2e / tonne-km`) |
-| :--- | :--- |
-| `Ship / Sea` | `0.016` |
-| `Rail` | `0.028` |
-| `Road / Truck` | `0.105` |
-| `Air` | `0.602` |
-
----
-
-## 15. System Workflow
-1. User opens `http://127.0.0.1:5000` and selects either **Product URL Analyzer** or **Manual Product Analyzer**.
-2. **URL Flow**:
-   - User pastes a URL and clicks **Analyze Product**.
-   - Frontend validates URL syntax; backend validates HTTP/HTTPS scheme and checks `products.csv`.
-   - If matched, results are displayed immediately.
-   - If unmatched, the manual fallback form appears with the submitted URL retained; user fills in product details and submits to `/api/analyze/manual`.
-3. **Manual Flow**:
-   - User enters product details, selects `kg` or `grams`, and clicks **Analyze Product**.
-   - Frontend converts `grams` to `kg` if selected and posts to `/api/analyze/manual`.
-   - Backend validates inputs, computes emissions, and returns JSON for rendering.
-
----
-
-## 16. Implementation Details
-- **Project Structure**:
-  - `backend/app.py`: Flask application, validation helpers, emission factor dictionaries, and REST API routes.
-  - `backend/requirements.txt`: Python dependencies (`Flask`, `pandas`).
-  - `backend/dataset/products.csv`: 50-row demo product dataset.
-  - `frontend/index.html`: Semantic HTML5 dashboard with two tabs, fallback form, and result section.
-  - `frontend/style.css`: Responsive CSS3 with green-and-white sustainability variables.
-  - `frontend/script.js`: Tab switching, sample URL chip loading, URL/manual form handlers, and result rendering.
-
----
-
-## 17. Testing and Validation Results
-All tests were executed using Flask's `test_client()` in the project's virtual environment:
-- **Dataset Integrity**: 50 products (`P001`–`P050`), 0 duplicate IDs, 0 duplicate URLs, 0 missing values, 0 invalid weights/distances, and 0 formula mismatches.
-- **URL Matching**: All 50 `https://ecocart.demo/product/P001`–`P050` URLs returned `200 OK` with `matched: true`.
-- **External URL Fallback**: Unmatched Amazon, Flipkart, and Meesho URLs returned `200 OK` with `matched: false` and preserved the original URL.
-- **URL Validation**: Empty strings, malformed hosts, and `javascript:` / `file:` / `ftp:` schemes returned `400 Bad Request`.
-- **Numeric Validation & Unit Conversion**: `250g` converted to `0.25 kg` (`0.958 kg CO2e` for Organic Cotton, 320 km Road/Truck); `0`, `-0.5`, `NaN`, `Infinity`, `-Infinity` weights and `-10` distance all returned `400 Bad Request`.
-- **Transport Mode Ordering (1 kg, 1000 km)**: `Ship / Sea (0.016)` < `Rail (0.028)` < `Road / Truck (0.105)` < `Air (0.602)`.
-
----
-
-## 18. Advantages
-- Clean, distraction-free UI focused solely on carbon footprint estimation.
-- Transparent, explainable formulas with zero hidden black-box calculations.
-- Ethical design: no web scraping or fake live e-commerce integrations.
-- Works completely offline/locally once dependencies are installed.
-
----
-
-## 19. Limitations
-- Emission factors are simplified educational assumptions, not verified LCA database values (e.g., ecoinvent or DEFRA).
-- Lifecycle scope is limited to single-material manufacturing and single-leg transportation; packaging, warehousing, use-phase energy, and end-of-life disposal are excluded.
-- Unmatched external URLs require manual user input.
-
----
-
-## 20. Future Enhancements
-- Support multi-material bill-of-materials (BOM) breakdowns.
-- Add packaging weight and end-of-life recycling/disposal factors.
-- Integrate verified open-source LCA emission factor datasets.
-- Add exportable PDF/CSV analysis reports.
-
----
-
-## 21. Conclusion
-**EcoCart** successfully demonstrates a complete, functional, and transparent prototype for product carbon footprint analysis. By combining a 50-product local CSV dataset, strict input and URL validation, a manual fallback workflow for external URLs, and a responsive sustainability dashboard, the project fulfills its academic objectives while maintaining clear scientific disclaimers.
+## 13. Conclusion
+**EcoCart** delivers a complete, tested, and demonstrable prototype for sustainable shopping, combining evidence-grounded eco-claim verification with transparent carbon footprint analysis.

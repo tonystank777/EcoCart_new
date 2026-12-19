@@ -1,60 +1,85 @@
 # EcoCart – System Architecture
 
+## 1. System Overview
+**EcoCart** is a full-stack web application built with **Python Flask**, **Pandas**, **SQLite**, and **HTML/CSS/JavaScript**. It integrates **AI-Powered Company Eco-Claim Verification** (including Product ID-based and URL-based lookup) with a **Product Carbon Footprint Analyzer**, user authentication, analysis history, monthly carbon analytics, PDF report generation, and an Admin Dashboard.
+
+---
+
+## 2. End-to-End Architecture Diagram
+
 ```mermaid
 flowchart TD
-    User(["User"])
-    UI["EcoCart Web Interface<br/>(HTML, CSS, JavaScript)"]
+    User(["User / Administrator"])
+    UI["EcoCart Web Interface<br/>(frontend/index.html, style.css, script.js, admin_users.js, features.js)"]
 
-    ClaimsUI["Module 1: Eco-Claim Verification<br/>(URL &amp; Description Input)"]
-    URLAnalyzer["Module 2: Product URL Analyzer<br/>(Client-side URL check &amp; form)"]
-    ManualAnalyzer["Manual Product Analyzer<br/>(kg / grams unit conversion)"]
-    FallbackForm["Manual Fallback Form<br/>(Retains submitted URL)"]
+    AuthUI["Login & Registration Gate<br/>(/api/auth/register, /api/auth/login, /api/auth/logout, /api/auth/me)"]
+    ClaimsUI["Module 1: Eco-Claim Verification<br/>(Product ID, URL &amp; Description)"]
+    URLAnalyzer["Module 2: Product URL Analyzer<br/>(Client-side URL validation &amp; fallback)"]
+    ManualAnalyzer["Module 2: Manual Product Analyzer<br/>(kg / grams unit conversion)"]
+    ToolsUI["Sustainability Tools &amp; Analytics<br/>(Comparison, Alternatives, History, Monthly Summary, Admin Monitoring)"]
 
-    Flask["Flask Backend<br/>(backend/app.py)"]
-    URLVal["URL Validation<br/>(validate_http_url)"]
-    CSVLookup["Local CSV Dataset Lookup<br/>(backend/dataset/products.csv)"]
-    MatchDec{"Match Found?"}
-
-    Calc["Carbon Emission Calculator<br/>(Numeric &amp; factor validation)"]
-    MfgCalc["Manufacturing Emissions<br/>(weight_kg * material_factor)"]
-    TransCalc["Transportation Emissions<br/>((weight_kg * distance_km * transport_factor) / 1000)"]
-    TotalCalc["Total Carbon Footprint<br/>(manufacturing + transport kg CO2e)"]
-
-    Results["Results Dashboard<br/>(Metric cards, stacked breakdown chart &amp; product info)"]
+    Flask["Flask Backend (backend/app.py)<br/>Blueprints: auth_bp, admin_bp, features_bp"]
+    URLVal["URL &amp; Input Validation<br/>(validate_http_url, math.isfinite)"]
+    CSVLookup["Local CSV Dataset Lookup<br/>(backend/dataset/products.csv – 50 products)"]
+    ClaimEngine["Claim Verification Engine<br/>(backend/claim_verifier.py)"]
+    Calc["Carbon Emission Calculator<br/>(Manufacturing + Transport kg CO2e)"]
+    PDFGen["PDF Report Generator<br/>(Pure-Python %PDF-1.4)"]
+    SQLite[("SQLite Database<br/>backend/instance/ecocart.db<br/>(users, analysis_history)")]
 
     User --> UI
+    UI --> AuthUI
     UI --> ClaimsUI
     UI --> URLAnalyzer
     UI --> ManualAnalyzer
+    UI --> ToolsUI
 
+    AuthUI -- "POST /api/auth/*" --> Flask
     ClaimsUI -- "POST /api/claims/verify" --> Flask
-
     URLAnalyzer -- "POST /api/analyze/url" --> Flask
+    ManualAnalyzer -- "POST /api/analyze/manual" --> Flask
+    ToolsUI -- "GET/POST /api/products/*, /api/user/*, /api/admin/*, /api/reports/*" --> Flask
+
     Flask --> URLVal
     URLVal --> CSVLookup
-    CSVLookup --> MatchDec
-
-    MatchDec -- "Yes: Retrieve product &amp; stored emissions" --> Results
-    MatchDec -- "No: matched=false" --> FallbackForm
-
-    FallbackForm -- "POST /api/analyze/manual" --> Flask
-    ManualAnalyzer -- "POST /api/analyze/manual" --> Flask
-
-    Flask --> Calc
-    Calc --> MfgCalc
-    Calc --> TransCalc
-    MfgCalc --> TotalCalc
-    TransCalc --> TotalCalc
-    TotalCalc --> Results
+    Flask --> ClaimEngine
+    ClaimEngine --> CSVLookup
+    URLVal --> Calc
+    Calc --> SQLite
+    Flask --> PDFGen
+    PDFGen --> SQLite
+    Flask --> SQLite
 ```
 
-## Architecture Overview
+---
 
-1. **Frontend (`frontend/index.html`, `style.css`, `script.js`)**:
-   - Presents two main workflows: **Product URL Analyzer** and **Manual Product Analyzer** (also loads sample URLs via `GET /api/sample-urls`).
-   - Validates URLs client-side and converts `grams` to `kg` before sending requests to the backend.
-2. **Backend (`backend/app.py`)**:
-   - **`POST /api/analyze/url`**: Validates the `http://` or `https://` URL using `validate_http_url()` and queries `backend/dataset/products.csv` via Pandas. If a match is found, it returns the stored product details and emission values. If no match is found, it returns `matched: false` so the frontend displays the **Manual Fallback Form** with the submitted URL retained (no external websites are scraped).
-   - **`POST /api/analyze/manual`**: Validates all product fields and finite numeric bounds (`math.isfinite()`), then computes manufacturing, transportation, and total emissions (`kg CO2e`) using the documented demo emission factors.
-3. **Results Dashboard**:
-   - Renders the product information, manufacturing and transportation emission cards, total carbon footprint, percentage-based stacked breakdown bar, and prototype-estimate disclaimer.
+## 3. Claim Verification & Carbon Analysis Workflow
+
+```mermaid
+flowchart LR
+    Start(["User Submits Claim"]) --> InputCheck{"Product ID, URL,<br/>or Description?"}
+    InputCheck -- "Product ID" --> IDLookup["Lookup product_id in products.csv"]
+    InputCheck -- "Product URL" --> URLLookup["Normalize &amp; lookup URL in products.csv"]
+    InputCheck -- "Description Only" --> Extract["Extract Claims (claim_verifier.py)"]
+
+    IDLookup --> Extract
+    URLLookup --> Extract
+
+    Extract --> Eval{"Evaluate Against<br/>Material &amp; Standards"}
+    Eval -- "Material Matches Claim" --> Sup["Supported (Green)<br/>+ GOTS / Dataset Evidence"]
+    Eval -- "Material Conflicts" --> Con["Contradicted (Red)<br/>+ Dataset Conflict"]
+    Eval -- "No Direct Proof" --> Ins["Insufficient Evidence (Orange)<br/>+ Missing Evidence Notice"]
+```
+
+---
+
+## 4. Backend & Deployment Architecture
+- **Flask Application (`backend/app.py`)**: Serves static frontend assets (`frontend/`) and registers three modular Blueprints:
+  - `auth_bp` (`backend/auth.py`): Registration, login, logout, session check (`/api/auth/me`), `login_required`, and `admin_required` decorators.
+  - `admin_bp` (`backend/admin_routes.py`): User listing/search/filtering, user details, status toggling, safe deletion, dashboard stats (`/api/admin/stats`), and system monitoring (`/api/admin/monitoring`).
+  - `features_bp` (`backend/features_routes.py`): Product listing (`/api/products`), 2–3 product comparison (`/api/products/compare`), eco-friendly alternatives (`/api/products/<id>/alternatives`), user history (`/api/user/history`), monthly summary (`/api/user/monthly-summary`), and PDF report download (`/api/reports/analysis/<id>/pdf`).
+- **Database (`backend/database.py`)**: SQLite (`backend/instance/ecocart.db`) with `PRAGMA foreign_keys = ON`, storing `users` and `analysis_history` (`ON DELETE CASCADE`).
+- **Render Deployment**:
+  - **Root Directory**: `backend`
+  - **Build Command**: `pip install -r requirements.txt`
+  - **Start Command**: `gunicorn app:app`
+  - **Environment Variables**: `SECRET_KEY` (required)
